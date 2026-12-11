@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://english-with-elyes.vercel.app/sitemap.xml
