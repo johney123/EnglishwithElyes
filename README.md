@@ -12,9 +12,10 @@ within a few seconds.
 
 ## Before sharing the site
 
-- **WhatsApp number and email:** there is no dashboard database yet, so these are written into
-  `index.html`. Search for `DEFAULT_SETTINGS` and fill in `whatsapp` (international format,
-  e.g. +213…) and `email` — or ask Claude to do it.
+- **WhatsApp number and email** (currently +213 799 31 95 93 and djoudadilies@gmail.com): there is
+  no dashboard database yet, so these are written into `index.html`. To change them, search for
+  `DEFAULT_SETTINGS` and edit `whatsapp` (international format, e.g. +213…) and `email` — or ask
+  Claude to do it.
 - **Search engines:** submit the site in Google Search Console and add `sitemap.xml` there.
 - **Own domain:** add it in Vercel under Project → Settings → Domains, then change the address in
   the `canonical` and `og:url` tags of `index.html`, in `robots.txt` and in `sitemap.xml`.

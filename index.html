@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"EducationalOrganization","name":"English with Elyes","url":"https://english-with-elyes.vercel.app/","slogan":"Speak with Confidence. Learn Without Limits.","description":"English lessons for children, teenagers and adults, online worldwide and in person in Algeria: General, Business, Medical and Academic English, IELTS preparation, presentations, conversation and travel English.","sameAs":["https://www.instagram.com/english_with_elyes/"],"areaServed":[{"@type":"Country","name":"Algeria"},{"@type":"Place","name":"Worldwide (online)"}],"founder":{"@type":"Person","name":"Elyes","jobTitle":"English teacher"},"knowsLanguage":["en","fr","ar"],
+{"@context":"https://schema.org","@type":"EducationalOrganization","name":"English with Elyes","url":"https://english-with-elyes.vercel.app/","email":"djoudadilies@gmail.com","telephone":"+213799319593","slogan":"Speak with Confidence. Learn Without Limits.","description":"English lessons for children, teenagers and adults, online worldwide and in person in Algeria: General, Business, Medical and Academic English, IELTS preparation, presentations, conversation and travel English.","sameAs":["https://www.instagram.com/english_with_elyes/"],"areaServed":[{"@type":"Country","name":"Algeria"},{"@type":"Place","name":"Worldwide (online)"}],"founder":{"@type":"Person","name":"Elyes","jobTitle":"English teacher"},"knowsLanguage":["en","fr","ar"],
 "hasOfferCatalog":{"@type":"OfferCatalog","name":"English courses","itemListElement":[
 {"@type":"Course","name":"General English","description":"Solid, all-round English for everyday life, from beginner to advanced.","provider":{"@type":"EducationalOrganization","name":"English with Elyes"}},
 {"@type":"Course","name":"English for Kids","description":"Fun, interactive English lessons for children aged 6–12.","provider":{"@type":"EducationalOrganization","name":"English with Elyes"}},
@@ -595,7 +595,7 @@ const FAQS = [
 ];
 
 const DEFAULT_SETTINGS = {
-whatsapp:"",email:"",instagram:"english_with_elyes",inPerson:"tbc",city:"",
+whatsapp:"+213 799 31 95 93",email:"djoudadilies@gmail.com",instagram:"english_with_elyes",inPerson:"tbc",city:"",
 locationNote:{en:"",fr:"",ar:""},replyNote:{en:"",fr:"",ar:""},
 photo:"",heroImage:"",intlCurrency:"EUR",showPlaceholders:true,
 story:{en:"English with Elyes grew out of a journey between two countries thousands of kilometres apart: Vietnam and Algeria. Two cultures, two ways of life, and one lesson that stayed: when people can communicate, distance shrinks and the world feels closer. That is the spirit behind every lesson — English not as a school subject, but as a bridge between people.",
@@ -1551,6 +1551,7 @@ function md(src) {
   return out + (list ? "</ul>" : "");
 }
 const waNum = () => String(S.set.whatsapp || "").replace(/\D/g, "");
+const waShow = () => { const raw = String(S.set.whatsapp || "").trim(); return /^\+[\d\s().-]{8,}$/.test(raw) ? raw.replace(/\s+/g, " ") : "+" + waNum(); };
 const waHref = text => waNum() ? "https://wa.me/" + waNum() + "?text=" + encodeURIComponent(text) : "";
 const igHandle = () => String(S.set.instagram || "english_with_elyes").replace(/^@/, "").replace(/[^\w.]/g, "");
 const igHref = () => "https://www.instagram.com/" + igHandle() + "/";
@@ -1592,7 +1593,7 @@ function renderShell() {
   $("#ftr").innerHTML = `<div class="wrap"><div class="ftr-g"><div><a href="#home" style="text-decoration:none">${logoHTML()}</a><p class="ftr-msg">${esc(t("brand.final"))}</p><p style="margin:0 0 14px;color:#FFC93C;font-weight:600">${esc(t("brand.slogan"))}</p><div class="langs" role="group" aria-label="${esc(t("nav.lang"))}">${langBtns}</div></div>
   <div><h4>${esc(t("footer.learn"))}</h4><ul><li><a href="#courses">${esc(t("nav.courses"))}</a></li><li><a href="#placement-test">${esc(t("nav.test"))}</a></li><li><a href="#practice">${esc(t("nav.practice"))}</a></li><li><a href="#resources">${esc(t("nav.resources"))}</a></li><li><a href="#student">${esc(t("nav.student"))}</a></li></ul></div>
   <div><h4>${esc(t("footer.about"))}</h4><ul><li><a href="#about">${esc(t("nav.about"))}</a></li><li><a href="#methods">${esc(t("nav.methods"))}</a></li><li><a href="#pricing">${esc(t("nav.pricing"))}</a></li><li><a href="#parents">${esc(t("nav.parents"))}</a></li><li><a href="#book">${esc(t("nav.book"))}</a></li></ul></div>
-  <div><h4>${esc(t("footer.contact"))}</h4><ul><li>${waNum() ? `<a href="${esc(waHref(t("wa.general")))}" target="_blank" rel="noopener">WhatsApp</a>` : `<a href="#contact">WhatsApp</a>`}</li><li><a href="${esc(igHref())}" target="_blank" rel="noopener">Instagram @${esc(igHandle())}</a></li>${S.set.email ? `<li><span class="ltr">${esc(S.set.email)}</span></li>` : ""}<li><a href="#contact">${esc(t("nav.contact"))}</a></li></ul></div></div>
+  <div><h4>${esc(t("footer.contact"))}</h4><ul><li>${waNum() ? `<a href="${esc(waHref(t("wa.general")))}" target="_blank" rel="noopener">WhatsApp</a>` : `<a href="#contact">WhatsApp</a>`}</li><li><a href="${esc(igHref())}" target="_blank" rel="noopener">Instagram @${esc(igHandle())}</a></li>${S.set.email && emailOk(S.set.email) ? `<li><a href="mailto:${esc(S.set.email)}" class="ltr">${esc(S.set.email)}</a></li>` : ""}<li><a href="#contact">${esc(t("nav.contact"))}</a></li></ul></div></div>
   <div class="ftr-b"><span>© ${yr} English with Elyes. ${esc(t("footer.rights"))}</span><span><a href="#privacy">${esc(t("nav.privacy"))}</a>${Store.mode !== "local" ? ` · <a href="#admin">${esc(t("nav.admin"))}</a>` : ""}</span></div></div>`;
   const wa = $("#waf");
   wa.innerHTML = waNum() ? `<a class="wa-f" href="${esc(waHref(t("wa.general")))}" target="_blank" rel="noopener" aria-label="${esc(t("wa.float"))}">${ic("wa")}</a>` : `<button class="wa-f" type="button" data-act="wa-unset" aria-label="${esc(t("wa.float"))}">${ic("wa")}</button>`;
@@ -1873,9 +1874,9 @@ V.contact = {
     const row = (icn, title, body) => `<div class="card" style="display:flex;gap:14px;align-items:flex-start;padding:18px"><span class="itile t-blue">${ic(icn)}</span><div style="flex:1"><b>${esc(title)}</b><div class="muted" style="margin-top:2px">${body}</div></div></div>`;
     return `<section class="phero b-sky"><div class="wrap"><h1>${esc(t("contact.title"))}</h1><p class="lead">${esc(t("contact.sub"))}</p></div></section>
     <section class="band" style="padding-top:36px"><div class="wrap cd c2"><div class="grid" style="gap:12px;align-content:start">
-      ${row("wa", t("contact.wa"), waNum() ? `<a href="${esc(waHref(t("wa.general")))}" target="_blank" rel="noopener" class="ltr">+${esc(waNum())}</a>` : esc(t("wa.notset")))}
+      ${row("wa", t("contact.wa"), waNum() ? `<a href="${esc(waHref(t("wa.general")))}" target="_blank" rel="noopener" class="ltr">${esc(waShow())}</a>` : esc(t("wa.notset")))}
       ${row("instagram", t("contact.ig"), `<a href="${esc(igHref())}" target="_blank" rel="noopener" class="ltr">@${esc(igHandle())}</a>`)}
-      ${row("mail", t("contact.email"), S.set.email ? `<span class="ltr" style="user-select:all;color:var(--ink);font-weight:600">${esc(S.set.email)}</span>` : esc(t("contact.notset")))}
+      ${row("mail", t("contact.email"), S.set.email && emailOk(S.set.email) ? `<a href="mailto:${esc(S.set.email)}" class="ltr">${esc(S.set.email)}</a>` : esc(t("contact.notset")))}
       ${row("pin", t("contact.location"), esc(ip === "yes" && S.set.city ? S.set.city + (loc ? " — " + loc : "") : t("contact.loc.tbc")))}
       ${row("clock", t("contact.time"), `<span id="dz-time" class="ltr" style="font-weight:700;color:var(--ink)"></span>${L(S.set.replyNote) ? `<br>${esc(L(S.set.replyNote))}` : ""}`)}
     </div><div class="card" id="ct-box"></div></div></section>`;
