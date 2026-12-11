@@ -88,7 +88,9 @@ html[dir=rtl] .flipx{transform:scaleX(-1)}
 .btn-x{background:var(--soft);color:var(--navy);border-color:transparent}
 .btn-danger{background:#fff;color:var(--red);border-color:#F1C9CC}
 /* header */
-.hdr{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.hdr{position:sticky;top:0;z-index:40;border-bottom:1px solid var(--line)}
+/* the frosted background sits on a pseudo-element: a backdrop-filter on .hdr itself would trap the fixed mobile menu inside the header */
+.hdr::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px)}
 .hdr-in{display:flex;align-items:center;gap:16px;min-height:72px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);font-family:'Poppins',sans-serif;font-weight:700;font-size:19px;white-space:nowrap;direction:ltr}
 .logo svg{width:38px;height:38px;flex:none}
@@ -499,6 +501,9 @@ pre.code{background:var(--navy);color:#E6ECFF;border-radius:16px;padding:16px;fo
 .prule .ic{color:var(--blue2);margin-top:2px}
 .prule b{display:block;margin-bottom:3px}.prule p{margin:0;color:var(--muted);font-size:15px}
 @media(max-width:860px){.prules{grid-template-columns:1fr}}
+body.menu-open{overflow:hidden}
+.mnav a[aria-current=page]{color:var(--blue2)}
+.mnav a > .ic:last-child{margin-inline-start:auto}
 
 </style>
 </head>
@@ -1627,7 +1632,7 @@ function renderShell() {
   <nav class="nav" aria-label="Main">${NAV.map(n => `<a href="#${n}" data-nav="${n}">${esc(t(navKey(n)))}</a>`).join("")}</nav>
   <div class="hdr-r"><div class="langs" role="group" aria-label="${esc(t("nav.lang"))}">${langBtns}</div><a class="ig-b" href="${esc(igHref())}" target="_blank" rel="noopener" aria-label="Instagram @${esc(igHandle())}" title="Instagram @${esc(igHandle())}">${ic("instagram")}</a><a class="btn btn-y btn-sm" href="#book">${esc(t("nav.bookShort"))}</a>
   <button class="menu-b" type="button" data-act="menu" aria-expanded="false" aria-controls="mnav" aria-label="${esc(t("nav.menu"))}">${ic("menu")}</button></div></div>
-  <nav class="mnav" id="mnav" aria-label="Mobile">${["home", ...NAV].map(n => `<a href="#${n}">${esc(t(navKey(n)))}${ic("arrow", "flipx")}</a>`).join("")}<a class="mnav-ig" href="${esc(igHref())}" target="_blank" rel="noopener">${ic("instagram")}<span class="ltr">Instagram @${esc(igHandle())}</span></a><a class="btn btn-y" href="#book">${esc(t("nav.book"))}</a></nav>`;
+  <nav class="mnav" id="mnav" aria-label="Mobile">${["home", ...NAV].map(n => `<a href="#${n}" data-nav="${n}">${esc(t(navKey(n)))}${ic("arrow", "flipx")}</a>`).join("")}<a class="mnav-ig" href="${esc(igHref())}" target="_blank" rel="noopener">${ic("instagram")}<span class="ltr">Instagram @${esc(igHandle())}</span></a><a class="btn btn-y" href="#book">${esc(t("nav.book"))}</a></nav>`;
   const yr = new Date().getFullYear();
   $("#ftr").innerHTML = `<div class="wrap"><div class="ftr-g"><div><a href="#home" style="text-decoration:none">${logoHTML()}</a><p class="ftr-msg">${esc(t("brand.final"))}</p><p style="margin:0 0 14px;color:#FFC93C;font-weight:600">${esc(t("brand.slogan"))}</p><div class="langs" role="group" aria-label="${esc(t("nav.lang"))}">${langBtns}</div></div>
   <div><h4>${esc(t("footer.learn"))}</h4><ul><li><a href="#courses">${esc(t("nav.courses"))}</a></li><li><a href="#placement-test">${esc(t("nav.test"))}</a></li><li><a href="#practice">${esc(t("nav.practice"))}</a></li><li><a href="#resources">${esc(t("nav.resources"))}</a></li>${Store.mode !== "local" ? `<li><a href="#student">${esc(t("nav.student"))}</a></li>` : ""}</ul></div>
@@ -1658,13 +1663,13 @@ function render() {
   updateNav(); closeMenu();
   if (changed) { window.scrollTo(0, 0); if (S.booted) { const h = $("#main h1"); if (h) { h.setAttribute("tabindex", "-1"); h.style.outline = "none"; h.focus({ preventScroll: true }); } } }
 }
-function closeMenu() { const m = $("#mnav"), b = $(".menu-b"); if (m) m.classList.remove("open"); if (b) { b.setAttribute("aria-expanded", "false"); b.innerHTML = ic("menu"); } }
+function closeMenu() { const m = $("#mnav"), b = $(".menu-b"); if (m) m.classList.remove("open"); document.body.classList.remove("menu-open"); if (b) { b.setAttribute("aria-expanded", "false"); b.innerHTML = ic("menu"); } }
 function setLang(l) {
   S.lang = LANGS.includes(l) ? l : "en"; LS.set("lang", S.lang);
   document.documentElement.lang = S.lang; document.documentElement.dir = S.lang === "ar" ? "rtl" : "ltr";
 }
 A.lang = el => { setLang(el.dataset.v); renderShell(); render(); };
-A.menu = el => { const m = $("#mnav"), open = !m.classList.contains("open"); m.classList.toggle("open", open); el.setAttribute("aria-expanded", String(open)); el.innerHTML = ic(open ? "x" : "menu"); };
+A.menu = el => { const m = $("#mnav"), open = !m.classList.contains("open"); m.classList.toggle("open", open); document.body.classList.toggle("menu-open", open); el.setAttribute("aria-expanded", String(open)); el.innerHTML = ic(open ? "x" : "menu"); };
 A["wa-unset"] = () => { toast(t("wa.notset"), "err"); if (S.r.name !== "contact") location.hash = "contact"; };
 A.speak = el => speak(el.dataset.text, el);
 A.copy = el => copyText(el.dataset.text || ($(el.dataset.from) || {}).textContent || "");
