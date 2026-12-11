@@ -16,6 +16,8 @@ within a few seconds.
   no dashboard database yet, so these are written into `index.html`. To change them, search for
   `DEFAULT_SETTINGS` and edit `whatsapp` (international format, e.g. +213…) and `email` — or ask
   Claude to do it.
+- **Prices and payment methods:** also in `index.html`. Search for `PLANS` (`priceDZD` in dinars,
+  `priceIntl` in US dollars) and `PAY_METHODS` (BaridiMob / CCP, cash, PayPal) — or ask Claude.
 - **Search engines:** submit the site in Google Search Console and add `sitemap.xml` there.
 - **Own domain:** add it in Vercel under Project → Settings → Domains, then change the address in
   the `canonical` and `og:url` tags of `index.html`, in `robots.txt` and in `sitemap.xml`.

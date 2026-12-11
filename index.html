@@ -94,7 +94,7 @@ html[dir=rtl] .flipx{transform:scaleX(-1)}
 .logo svg{width:38px;height:38px;flex:none}
 .logo small{font-weight:500;color:var(--muted)}
 .nav{display:flex;gap:2px;margin-inline-start:auto}
-.nav a{padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--navy);font-weight:500;font-size:15.5px}
+.nav a{padding:10px 10px;border-radius:10px;text-decoration:none;color:var(--navy);font-weight:500;font-size:15.5px;white-space:nowrap}
 .nav a:hover,.nav a[aria-current=page]{background:var(--sky);color:var(--blue2)}
 .hdr-r{display:flex;align-items:center;gap:8px}
 .langs{display:inline-flex;background:var(--soft);border-radius:999px;padding:3px;direction:ltr}
@@ -102,7 +102,8 @@ html[dir=rtl] .flipx{transform:scaleX(-1)}
 .langs button[aria-pressed=true]{background:#fff;color:var(--navy);box-shadow:var(--sh2)}
 .menu-b{display:none;border:0;background:var(--soft);width:46px;height:46px;border-radius:12px;align-items:center;justify-content:center;cursor:pointer}
 .mnav{display:none}
-@media(max-width:1080px){.nav,.hdr-r .btn{display:none}.menu-b{display:inline-flex}.hdr-r{margin-inline-start:auto}
+.hdr-r .btn{white-space:nowrap}
+@media(max-width:1199px){.nav,.hdr-r .btn,.hdr-r .ig-b{display:none}.menu-b{display:inline-flex}.hdr-r{margin-inline-start:auto}
 .mnav.open{display:block;position:fixed;inset:72px 0 0 0;background:#fff;z-index:39;overflow:auto;padding:12px max(18px,4.5vw) 40px}
 .mnav a{display:flex;align-items:center;gap:12px;padding:15px 6px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--navy);font-weight:600;font-size:18px}
 .mnav .btn{width:100%;margin-top:18px}}
@@ -479,6 +480,26 @@ pre.code{background:var(--navy);color:#E6ECFF;border-radius:16px;padding:16px;fo
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{.hdr,.ftr,.wa-f,.toasts{display:none}}
 
+/* header Instagram link */
+.ig-b{width:42px;height:42px;border-radius:12px;display:inline-grid;place-items:center;color:var(--navy);background:var(--soft);flex:none}
+.ig-b:hover{background:var(--sky);color:var(--blue2)}
+.mnav .mnav-ig{color:var(--blue2);font-weight:600;font-size:16.5px}
+/* About visual when there is no photo yet */
+.photo.hello{overflow:visible;aspect-ratio:1/1;max-width:420px;background:radial-gradient(circle at 50% 42%,#3E6EF2 0,#2453E6 40%,#0B1B3F 100%)}
+.photo.hello .mono{display:grid;justify-items:center;gap:6px;color:#fff;text-align:center}
+.photo.hello .mono svg{filter:drop-shadow(0 12px 22px rgba(5,14,40,.35))}
+.photo.hello .mono b{font-family:'Poppins',var(--fh);font-size:clamp(26px,3vw,34px);line-height:1.1;margin-top:6px}
+.photo.hello .mono small{color:#C9D6FF;font-size:15px}
+.photo.hello .bub1{top:8%;right:7%}.photo.hello .bub2{top:30%;left:4%}.photo.hello .bub3{top:73%;right:5%}.photo.hello .bub4{top:auto;bottom:8%;left:9%}
+/* payment methods */
+.pay{display:flex;gap:16px;align-items:flex-start}
+.pay h3{margin:0 0 8px}.pay p{margin:10px 0 0}
+.prules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.prule{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.prule .ic{color:var(--blue2);margin-top:2px}
+.prule b{display:block;margin-bottom:3px}.prule p{margin:0;color:var(--muted);font-size:15px}
+@media(max-width:860px){.prules{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -566,30 +587,40 @@ method:{en:"Situation-based lessons with role plays, so you practise exactly wha
 ];
 
 const PLANS = [
-{id:"individual",order:1,unit:"lesson",priceDZD:"",priceIntl:"",featured:false,
+{id:"individual",order:1,unit:"lesson",priceDZD:"2000",priceIntl:"10",featured:false,
 name:{en:"Individual lesson",fr:"Cours individuel",ar:"درس فردي"},desc:{en:"One-to-one lesson tailored to your goals.",fr:"Un cours en tête-à-tête adapté à vos objectifs.",ar:"درس فردي مصمّم حسب أهدافك."},
-features:{en:["Fully personalised","Flexible scheduling","Online or in person"],fr:["Entièrement personnalisé","Horaires flexibles","En ligne ou en présentiel"],ar:["مخصّص بالكامل","مواعيد مرنة","عبر الإنترنت أو حضوريًا"]}},
-{id:"group",order:2,unit:"lesson",priceDZD:"",priceIntl:"",featured:false,
+features:{en:["60 minutes","Fully personalised","Flexible scheduling","Online or in person"],fr:["60 minutes","Entièrement personnalisé","Horaires flexibles","En ligne ou en présentiel"],ar:["60 دقيقة","مخصّص بالكامل","مواعيد مرنة","عبر الإنترنت أو حضوريًا"]}},
+{id:"monthly",order:2,unit:"month",priceDZD:"14000",priceIntl:"70",featured:true,
+name:{en:"Monthly package",fr:"Forfait mensuel",ar:"الباقة الشهرية"},desc:{en:"8 individual lessons a month for steady progress.",fr:"8 cours individuels par mois pour progresser régulièrement.",ar:"8 دروس فردية في الشهر لتقدّم منتظم."},
+features:{en:["8 lessons of 60 minutes","2 lessons a week, at regular times","Cheaper than single lessons"],fr:["8 cours de 60 minutes","2 cours par semaine, à horaires réguliers","Moins cher que les cours à l'unité"],ar:["8 دروس مدة كل منها 60 دقيقة","درسان في الأسبوع في مواعيد ثابتة","أرخص من الدروس المنفردة"]}},
+{id:"ielts",course:"ielts-preparation",order:3,unit:"course",priceDZD:"25000",priceIntl:"125",featured:false,
+name:{en:"IELTS preparation",fr:"Préparation IELTS",ar:"التحضير لـ IELTS"},desc:{en:"Focused one-to-one preparation for all four IELTS papers.",fr:"Une préparation individuelle ciblée pour les quatre épreuves de l'IELTS.",ar:"تحضير فردي مركّز لأقسام IELTS الأربعة."},
+features:{en:["10 lessons of 60 minutes","Listening, Reading, Writing, Speaking","Exam strategies","Practice tests with feedback"],fr:["10 cours de 60 minutes","Listening, Reading, Writing, Speaking","Stratégies d'examen","Tests blancs avec retours"],ar:["10 دروس مدة كل منها 60 دقيقة","الاستماع والقراءة والكتابة والمحادثة","استراتيجيات الامتحان","اختبارات تجريبية مع ملاحظات"]}},
+{id:"group",order:4,unit:"lesson",priceDZD:"800",priceIntl:"4",featured:false,
 name:{en:"Group lesson",fr:"Cours en groupe",ar:"درس جماعي"},desc:{en:"Learn and speak with other students at your level.",fr:"Apprenez et parlez avec d'autres élèves de votre niveau.",ar:"تعلّم وتحدّث مع طلاب آخرين في مستواك."},
-features:{en:["Small groups by level","Lots of speaking practice","Learn with peers"],fr:["Petits groupes par niveau","Beaucoup de pratique orale","Apprendre entre pairs"],ar:["مجموعات صغيرة حسب المستوى","ممارسة كثيرة للمحادثة","تعلّم مع الأقران"]}},
-{id:"kids",order:3,unit:"month",priceDZD:"",priceIntl:"",featured:false,
+features:{en:["90 minutes","Small groups of 4 to 6, by level","Lots of speaking practice"],fr:["90 minutes","Petits groupes de 4 à 6, par niveau","Beaucoup de pratique orale"],ar:["90 دقيقة","مجموعات صغيرة من 4 إلى 6 حسب المستوى","ممارسة كثيرة للمحادثة"]}},
+{id:"adults",course:"general-english",order:5,unit:"month",priceDZD:"6000",priceIntl:"30",featured:false,
+name:{en:"Adult course",fr:"Cours pour adultes",ar:"دورة الكبار"},desc:{en:"General English in a small group, from beginner to advanced.",fr:"Anglais général en petit groupe, du débutant à l'avancé.",ar:"الإنجليزية العامة ضمن مجموعة صغيرة، من المبتدئ إلى المتقدّم."},
+features:{en:["2 lessons of 90 minutes a week","Groups by level, A1 to C2","Speaking-focused"],fr:["2 cours de 90 minutes par semaine","Groupes par niveau, de A1 à C2","Axé sur l'oral"],ar:["درسان مدة كل منهما 90 دقيقة في الأسبوع","مجموعات حسب المستوى من A1 إلى C2","التركيز على المحادثة"]}},
+{id:"kids",course:"english-for-kids",order:6,unit:"month",priceDZD:"4000",priceIntl:"20",featured:false,
 name:{en:"Children's course",fr:"Cours pour enfants",ar:"دورة الأطفال"},desc:{en:"Fun, structured English for ages 6–12.",fr:"Un anglais ludique et structuré pour les 6–12 ans.",ar:"إنجليزية ممتعة ومنظّمة للأطفال من 6 إلى 12 سنة."},
-features:{en:["Games and activities","Progress updates for parents","Booked by a parent or guardian"],fr:["Jeux et activités","Suivi des progrès pour les parents","Réservé par un parent ou tuteur"],ar:["ألعاب وأنشطة","متابعة التقدّم للأولياء","يحجزه الولي أو الوصي"]}},
-{id:"adults",order:4,unit:"month",priceDZD:"",priceIntl:"",featured:false,
-name:{en:"Adult course",fr:"Cours pour adultes",ar:"دورة الكبار"},desc:{en:"General English from beginner to advanced.",fr:"Anglais général, du débutant à l'avancé.",ar:"الإنجليزية العامة من المبتدئ إلى المتقدّم."},
-features:{en:["All levels A1–C2","Speaking-focused","Clear goals"],fr:["Tous niveaux A1–C2","Axé sur l'oral","Objectifs clairs"],ar:["كل المستويات A1–C2","التركيز على المحادثة","أهداف واضحة"]}},
-{id:"monthly",order:5,unit:"month",priceDZD:"",priceIntl:"",featured:true,
-name:{en:"Monthly package",fr:"Forfait mensuel",ar:"الباقة الشهرية"},desc:{en:"A set number of lessons each month for steady progress.",fr:"Un nombre fixe de cours par mois pour progresser régulièrement.",ar:"عدد محدّد من الدروس كل شهر لتقدّم منتظم."},
-features:{en:["Regular schedule","Best for steady progress","Individual or group"],fr:["Planning régulier","Idéal pour progresser régulièrement","Individuel ou groupe"],ar:["جدول منتظم","الأفضل للتقدّم المنتظم","فردي أو جماعي"]}},
-{id:"ielts",order:6,unit:"course",priceDZD:"",priceIntl:"",featured:false,
-name:{en:"IELTS preparation",fr:"Préparation IELTS",ar:"التحضير لـ IELTS"},desc:{en:"Focused preparation for all four IELTS papers.",fr:"Une préparation ciblée pour les quatre épreuves de l'IELTS.",ar:"تحضير مركّز لأقسام IELTS الأربعة."},
-features:{en:["Listening, Reading, Writing, Speaking","Exam strategies","Practice tests with feedback"],fr:["Listening, Reading, Writing, Speaking","Stratégies d'examen","Tests blancs avec retours"],ar:["الاستماع والقراءة والكتابة والمحادثة","استراتيجيات الامتحان","اختبارات تجريبية مع ملاحظات"]}}
+features:{en:["2 lessons of 60 minutes a week","Small groups, games and activities","Progress updates for parents","Booked by a parent or guardian"],fr:["2 cours de 60 minutes par semaine","Petits groupes, jeux et activités","Suivi des progrès pour les parents","Réservé par un parent ou tuteur"],ar:["درسان مدة كل منهما 60 دقيقة في الأسبوع","مجموعات صغيرة وألعاب وأنشطة","متابعة التقدّم للأولياء","يحجزه الولي أو الوصي"]}}
 ];
 
+/* How students pay. Each method is shown on the Pricing page with its currency. */
+const PAY_METHODS = [
+{id:"baridimob",ic:"phone",where:"dz",t:{en:"BaridiMob / CCP",fr:"BaridiMob / CCP",ar:"بريدي موب / CCP"},d:{en:"A BaridiMob transfer, or a deposit at the post office, to Elyes's CCP account.",fr:"Un virement BaridiMob, ou un versement à la poste, sur le compte CCP d'Elyes.",ar:"تحويل عبر بريدي موب، أو دفع في مكتب البريد، إلى حساب CCP الخاص بإلياس."}},
+{id:"cash",ic:"cash",where:"dz",t:{en:"Cash",fr:"Espèces",ar:"نقدًا"},d:{en:"Paid in person, for in-person lessons only.",fr:"Réglé sur place, uniquement pour les cours en présentiel.",ar:"يُدفع حضوريًا، للدروس الحضورية فقط."}},
+{id:"paypal",ic:"card",where:"abroad",t:{en:"PayPal",fr:"PayPal",ar:"PayPal"},d:{en:"Paid in US dollars from your PayPal account.",fr:"Payé en dollars américains depuis votre compte PayPal.",ar:"يُدفع بالدولار الأمريكي من حسابك على PayPal."}}
+];
+
+/* Courses featured on the home page, in this order (any missing ones are filled from the course list). */
+const HOME_COURSES = ["general-english","english-for-kids","english-for-teenagers","business-english","ielts-preparation","academic-english"];
+
 const FAQS = [
-{id:"pay",order:1,q:{en:"How do I pay?",fr:"Comment payer ?",ar:"كيف أدفع؟"},a:{en:"Payment details are shared with you when your booking is confirmed.",fr:"Les modalités de paiement vous sont communiquées lors de la confirmation de votre réservation.",ar:"تُرسل إليك تفاصيل الدفع عند تأكيد الحجز."}},
+{id:"pay",order:1,q:{en:"How do I pay?",fr:"Comment payer ?",ar:"كيف أدفع؟"},a:{en:"Students in Algeria pay in dinars, by BaridiMob / CCP transfer or in cash at in-person lessons. Students abroad pay in US dollars by PayPal. You pay before each lesson, and monthly courses and packages are paid at the start of the month. Elyes sends you the payment details on WhatsApp once your booking is confirmed.",fr:"Les élèves en Algérie paient en dinars, par virement BaridiMob / CCP ou en espèces lors des cours en présentiel. Les élèves à l'étranger paient en dollars américains par PayPal. Vous payez avant chaque cours, et les cours mensuels et les forfaits se paient au début du mois. Elyes vous envoie les coordonnées de paiement sur WhatsApp une fois votre réservation confirmée.",ar:"يدفع الطلاب في الجزائر بالدينار، عبر تحويل بريدي موب / CCP أو نقدًا في الدروس الحضورية. ويدفع الطلاب خارج الجزائر بالدولار الأمريكي عبر PayPal. يكون الدفع قبل كل درس، أما الدورات الشهرية والباقات فتُدفع في بداية الشهر. يرسل لك إلياس معلومات الدفع عبر واتساب بعد تأكيد حجزك."}},
 {id:"try",order:2,q:{en:"Can I try a lesson first?",fr:"Puis-je essayer un cours d'abord ?",ar:"هل يمكنني تجربة درس أولًا؟"},a:{en:"Book your first lesson and mention it in your message; Elyes will tell you the options available.",fr:"Réservez votre premier cours et précisez-le dans votre message ; Elyes vous indiquera les options possibles.",ar:"احجز درسك الأول واذكر ذلك في رسالتك، وسيُخبرك إلياس بالخيارات المتاحة."}},
-{id:"cancel",order:3,q:{en:"What if I need to cancel?",fr:"Et si je dois annuler ?",ar:"ماذا لو احتجت إلى الإلغاء؟"},a:{en:"Let Elyes know as early as possible. The cancellation policy is shared when you book.",fr:"Prévenez Elyes le plus tôt possible. La politique d'annulation vous est communiquée lors de la réservation.",ar:"أبلغ إلياس في أقرب وقت ممكن. تُرسل إليك سياسة الإلغاء عند الحجز."}},
+{id:"cancel",order:3,q:{en:"What if I need to cancel?",fr:"Et si je dois annuler ?",ar:"ماذا لو احتجت إلى الإلغاء؟"},a:{en:"You can cancel or move a lesson for free up to 24 hours before it starts. With less notice, the lesson is charged.",fr:"Vous pouvez annuler ou déplacer un cours gratuitement jusqu'à 24 heures avant son début. Avec un préavis plus court, le cours est dû.",ar:"يمكنك إلغاء الدرس أو تغيير موعده مجانًا حتى 24 ساعة قبل بدايته. وإذا كان الإشعار أقصر من ذلك، يُحتسب الدرس."}},
 {id:"abroad",order:4,q:{en:"Do you teach students outside Algeria?",fr:"Enseignez-vous aux élèves hors d'Algérie ?",ar:"هل تدرّسون طلابًا خارج الجزائر؟"},a:{en:"Yes. Online lessons are open to students worldwide, and times are arranged in your own time zone.",fr:"Oui. Les cours en ligne sont ouverts aux élèves du monde entier et les horaires sont fixés selon votre fuseau horaire.",ar:"نعم. الدروس عبر الإنترنت مفتوحة للطلاب في كل أنحاء العالم، وتُضبط المواعيد حسب توقيتك."}},
 {id:"level",order:5,q:{en:"Which level do I need?",fr:"Quel niveau faut-il ?",ar:"ما المستوى المطلوب؟"},a:{en:"Any level is welcome. Take the free placement test if you are not sure where to start.",fr:"Tous les niveaux sont les bienvenus. Passez le test de niveau gratuit si vous ne savez pas par où commencer.",ar:"كل المستويات مرحّب بها. خذ اختبار تحديد المستوى المجاني إن لم تكن متأكدًا من أين تبدأ."}}
 ];
@@ -597,7 +628,7 @@ const FAQS = [
 const DEFAULT_SETTINGS = {
 whatsapp:"+213 799 31 95 93",email:"djoudadilies@gmail.com",instagram:"english_with_elyes",inPerson:"tbc",city:"",
 locationNote:{en:"",fr:"",ar:""},replyNote:{en:"",fr:"",ar:""},
-photo:"",heroImage:"",intlCurrency:"EUR",showPlaceholders:true,
+photo:"",heroImage:"",intlCurrency:"USD",showPlaceholders:false,
 story:{en:"English with Elyes grew out of a journey between two countries thousands of kilometres apart: Vietnam and Algeria. Two cultures, two ways of life, and one lesson that stayed: when people can communicate, distance shrinks and the world feels closer. That is the spirit behind every lesson — English not as a school subject, but as a bridge between people.",
 fr:"English with Elyes est né d'un parcours entre deux pays séparés par des milliers de kilomètres : le Vietnam et l'Algérie. Deux cultures, deux modes de vie, et une leçon qui est restée : quand on peut communiquer, les distances se réduisent et le monde paraît plus proche. C'est l'esprit de chaque cours : l'anglais non pas comme une matière scolaire, mais comme un pont entre les personnes.",
 ar:"وُلد English with Elyes من رحلة بين بلدين تفصل بينهما آلاف الكيلومترات: فيتنام والجزائر. ثقافتان، وأسلوبا حياة، ودرس واحد بقي راسخًا: حين يستطيع الناس التواصل، تتقلّص المسافات ويصبح العالم أقرب. هذه هي روح كل درس: الإنجليزية ليست مادة مدرسية، بل جسر بين الناس."}
@@ -1214,10 +1245,10 @@ const T = {
 "methods.ages.t":["Different ages, different approaches","Des âges différents, des approches différentes","أعمار مختلفة، مقاربات مختلفة"],"methods.kids.t":["For children","Pour les enfants","للأطفال"],"methods.kids.d":["Games, stories, songs and movement keep young learners curious, with short activities and lots of praise.","Jeux, histoires, chansons et mouvement entretiennent la curiosité, avec des activités courtes et beaucoup d'encouragements.","الألعاب والقصص والأغاني والحركة تُبقي الصغار متحمّسين، مع أنشطة قصيرة وتشجيع كثير."],"methods.adults.t":["For teens & adults","Pour les ados & adultes","للمراهقين والكبار"],"methods.adults.d":["Discussion, real tasks and clear goals — from exams and interviews to meetings and travel.","Discussions, tâches concrètes et objectifs clairs, des examens et entretiens aux réunions et voyages.","نقاش ومهام حقيقية وأهداف واضحة، من الامتحانات والمقابلات إلى الاجتماعات والسفر."],
 "methods.progress.t":["Progress you can follow","Des progrès que vous pouvez suivre","تقدّم يمكنك متابعته"],"methods.progress.d":["Each learner gets regular feedback on the four skills plus grammar and vocabulary. Registered students and parents can see it in the student area.","Chaque apprenant reçoit des retours réguliers sur les quatre compétences, ainsi que sur la grammaire et le vocabulaire. Les élèves inscrits et les parents peuvent les consulter dans l'espace élève.","يحصل كل متعلّم على ملاحظات منتظمة حول المهارات الأربع إضافة إلى القواعد والمفردات، ويمكن للطلاب المسجّلين وأوليائهم الاطلاع عليها في فضاء الطالب."],"sample":["Example of a progress card","Exemple de fiche de progression","مثال على بطاقة تقدّم"],
 "sk.speaking":["Speaking","Expression orale","المحادثة"],"sk.listening":["Listening","Compréhension orale","الاستماع"],"sk.reading":["Reading","Lecture","القراءة"],"sk.writing":["Writing","Écriture","الكتابة"],"sk.grammar":["Grammar","Grammaire","القواعد"],"sk.vocab":["Vocabulary","Vocabulaire","المفردات"],
-"pricing.title":["Simple, flexible pricing","Des tarifs simples et flexibles","أسعار بسيطة ومرنة"],"pricing.sub":["Choose individual lessons, groups or a monthly package. Prices are shown in Algerian dinars for students in Algeria and in an international currency for students abroad.","Choisissez des cours individuels, en groupe ou un forfait mensuel. Les prix sont affichés en dinars algériens pour les élèves en Algérie et dans une devise internationale pour les élèves à l'étranger.","اختر دروسًا فردية أو جماعية أو باقة شهرية. تُعرض الأسعار بالدينار الجزائري للطلاب في الجزائر وبعملة دولية للطلاب في الخارج."],
-"cur.label":["Show prices for","Afficher les prix pour","عرض الأسعار لـ"],"cur.local":["Algeria (DZD)","Algérie (DZD)","الجزائر (دج)"],"cur.intl":["International","International","دولي"],"price.request":["Price on request","Prix sur demande","السعر عند الطلب"],
+"pricing.title":["Simple, flexible pricing","Des tarifs simples et flexibles","أسعار بسيطة ومرنة"],"pricing.sub":["Choose individual lessons, groups or a monthly package. Prices are in Algerian dinars for students in Algeria and {intl} for students abroad.", "Choisissez des cours individuels, en groupe ou un forfait mensuel. Les prix sont en dinars algériens pour les élèves en Algérie et {intl} pour les élèves à l'étranger.", "اختر دروسًا فردية أو جماعية أو باقة شهرية. الأسعار بالدينار الجزائري للطلاب في الجزائر و{intl} للطلاب خارج الجزائر."],
+"cur.label":["Show prices for","Afficher les prix pour","عرض الأسعار لـ"],"cur.local":["Algeria (DA)", "Algérie (DA)", "الجزائر (دج)"],"cur.intl":["Abroad", "Étranger", "خارج الجزائر"],"price.request":["Price on request","Prix sur demande","السعر عند الطلب"],
 "unit.lesson":["per lesson","par cours","للدرس"],"unit.month":["per month","par mois","شهريًا"],"unit.course":["per course","par formation","للدورة"],"unit.hour":["per hour","par heure","للساعة"],"plan.choose":["Choose this option","Choisir cette option","اختر هذا العرض"],"plan.featured":["Featured","À la une","مميّز"],
-"pricing.note":["Final prices depend on format, group size and lesson length. Elyes confirms the price before your first lesson.","Le prix final dépend du format, de la taille du groupe et de la durée du cours. Elyes confirme le prix avant votre premier cours.","يعتمد السعر النهائي على الصيغة وعدد أفراد المجموعة ومدة الدرس، ويؤكّد إلياس السعر قبل درسك الأول."],"faq.title":["Frequently asked questions","Questions fréquentes","الأسئلة الشائعة"],
+"pricing.note":["Group prices are per person. Elyes confirms your lesson time and price before you pay.","Les prix des groupes sont par personne. Elyes confirme l'horaire et le prix de votre cours avant que vous payiez.","أسعار المجموعات للشخص الواحد. ويؤكّد إلياس موعد درسك وسعره قبل الدفع."],"faq.title":["Frequently asked questions","Questions fréquentes","الأسئلة الشائعة"],
 "res.title":["Free learning resources","Ressources gratuites","موارد تعليمية مجانية"],"res.sub":["Vocabulary, grammar, expressions, pronunciation tips, quizzes and downloadable materials, sorted by level.","Vocabulaire, grammaire, expressions, prononciation, quiz et supports téléchargeables, classés par niveau.","مفردات وقواعد وعبارات ونصائح للنطق واختبارات ومواد قابلة للتحميل، مصنّفة حسب المستوى."],
 "res.search":["Search resources","Rechercher une ressource","ابحث في الموارد"],"res.allLevels":["All levels","Tous niveaux","كل المستويات"],"res.allCats":["All topics","Tous les thèmes","كل المواضيع"],
 "cat.vocabulary":["Vocabulary","Vocabulaire","المفردات"],"cat.grammar":["Grammar","Grammaire","القواعد"],"cat.expressions":["Expressions","Expressions","العبارات"],"cat.pronunciation":["Pronunciation","Prononciation","النطق"],"cat.quiz":["Mini quizzes","Mini-quiz","اختبارات قصيرة"],"cat.download":["Downloads","Téléchargements","تحميلات"],"cat.article":["Articles","Articles","مقالات"],
@@ -1286,7 +1317,8 @@ const T = {
 "loading":["Loading…","Chargement…","جارٍ التحميل…"],"cancel":["Cancel","Annuler","إلغاء"],"close":["Close","Fermer","إغلاق"],"save":["Save","Enregistrer","حفظ"],"delete":["Delete","Supprimer","حذف"],
 "notfound.t":["Page not found","Page introuvable","الصفحة غير موجودة"],"notfound.d":["The page you are looking for doesn't exist or has moved.","La page que vous cherchez n'existe pas ou a été déplacée.","الصفحة التي تبحث عنها غير موجودة أو نُقلت."],"notfound.home":["Back to home","Retour à l'accueil","العودة إلى الرئيسية"],
 "footer.learn":["Learn","Apprendre","تعلّم"],"footer.about":["About","À propos","من نحن"],"footer.contact":["Contact","Contact","تواصل"],"footer.rights":["All rights reserved.","Tous droits réservés.","جميع الحقوق محفوظة."],
-"copied":["Copied to clipboard","Copié dans le presse-papiers","تم النسخ"],"copyFail":["Copy didn't work here — select the text and copy it manually.","La copie n'a pas fonctionné : sélectionnez le texte et copiez-le manuellement.","لم ينجح النسخ هنا — حدّد النص وانسخه يدويًا."],"dl.done":["File saved","Fichier enregistré","تم حفظ الملف"],"dl.copied":["Downloads aren't available here, so the text was copied instead.","Le téléchargement n'est pas disponible ici, le texte a été copié à la place.","التحميل غير متاح هنا، لذا تم نسخ النص بدلًا منه."]
+"copied":["Copied to clipboard","Copié dans le presse-papiers","تم النسخ"],"copyFail":["Copy didn't work here — select the text and copy it manually.","La copie n'a pas fonctionné : sélectionnez le texte et copiez-le manuellement.","لم ينجح النسخ هنا — حدّد النص وانسخه يدويًا."],"dl.done":["File saved","Fichier enregistré","تم حفظ الملف"],"dl.copied":["Downloads aren't available here, so the text was copied instead.","Le téléchargement n'est pas disponible ici, le texte a été copié à la place.","التحميل غير متاح هنا، لذا تم نسخ النص بدلًا منه."],
+"pay.title":["How to pay", "Comment payer", "طريقة الدفع"],"pay.sub":["You pay Elyes directly, in dinars or US dollars. Nothing is paid on this website.", "Vous payez Elyes directement, en dinars ou en dollars américains. Rien n'est payé sur ce site.", "تدفع لإلياس مباشرة، بالدينار أو بالدولار الأمريكي. لا يتمّ أي دفع على هذا الموقع."],"pay.dz":["In Algeria · DA", "En Algérie · DA", "في الجزائر · دج"],"pay.abroad":["Abroad · USD", "À l'étranger · USD", "خارج الجزائر · دولار"],"pay.when.t":["When to pay", "Quand payer", "متى تدفع"],"pay.when.d":["Before each lesson. Monthly courses and packages are paid at the start of the month.", "Avant chaque cours. Les cours mensuels et les forfaits se paient au début du mois.", "قبل كل درس. أما الدورات الشهرية والباقات فتُدفع في بداية الشهر."],"pay.cancel.t":["Cancelling or moving a lesson", "Annuler ou déplacer un cours", "إلغاء درس أو تغيير موعده"],"pay.cancel.d":["Free up to 24 hours before the lesson. With less notice, the lesson is charged.", "Gratuit jusqu'à 24 heures avant le cours. Avec un préavis plus court, le cours est dû.", "مجانًا حتى 24 ساعة قبل الدرس. وإذا كان الإشعار أقصر، يُحتسب الدرس."],"pay.details.t":["Payment details", "Coordonnées de paiement", "معلومات الدفع"],"pay.details.d":["Elyes sends them to you on WhatsApp once your booking is confirmed.", "Elyes vous les envoie sur WhatsApp une fois votre réservation confirmée.", "يرسلها إليك إلياس عبر واتساب بعد تأكيد حجزك."],"book.payNote":["You don't pay anything now. Elyes confirms your lesson first, then sends you the payment details on WhatsApp. Free cancellation up to 24 hours before.", "Vous ne payez rien maintenant. Elyes confirme d'abord votre cours, puis vous envoie les coordonnées de paiement sur WhatsApp. Annulation gratuite jusqu'à 24 heures avant.", "لا تدفع شيئًا الآن. يؤكّد إلياس درسك أولًا، ثم يرسل إليك معلومات الدفع عبر واتساب. الإلغاء مجاني حتى 24 ساعة قبل الدرس."],"about.role":["English teacher", "Professeur d'anglais", "أستاذ اللغة الإنجليزية"],"about.how":["See how I teach", "Découvrir ma méthode", "تعرّف على طريقتي في التدريس"],"pr.more.t":["Free lessons and worksheets", "Cours et fiches gratuits", "دروس وأوراق عمل مجانية"],"pr.more.d":["Short lessons, quizzes and printable worksheets, sorted by level.", "Des leçons courtes, des quiz et des fiches à imprimer, classés par niveau.", "دروس قصيرة واختبارات وأوراق عمل للطباعة، مرتّبة حسب المستوى."],"pr.more.cta":["Browse free lessons", "Voir les cours gratuits", "تصفّح الدروس المجانية"],"c.parents":["Information for parents", "Informations pour les parents", "معلومات للأولياء"],"res.more":["Show more", "Afficher plus", "عرض المزيد"],"nav.bookShort":["Book a lesson","Réserver","احجز درسًا"]
 };
 
 /* ---------- Core: settings, helpers, icons, data layer, router ---------- */
@@ -1330,6 +1362,7 @@ function L(v) {
 const LA = v => { const x = L(v); return Array.isArray(x) ? x : (x ? String(x).split("\n").filter(Boolean) : []); };
 
 const ICONS = {
+  card:"M3 7.5A2.5 2.5 0 0 1 5.5 5h13A2.5 2.5 0 0 1 21 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5zM3 10h18M7 15h4",cash:"M2.5 7h19v10h-19zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM5.5 10v4M18.5 10v4",
   menu:"M4 6h16M4 12h16M4 18h16",x:"M6 6l12 12M18 6L6 18",arrow:"M5 12h14M13 6l6 6-6 6",back:"M19 12H5M11 6l-6 6 6 6",check:"M5 12.5l4.5 4.5L19 7.5",chev:"M6 9l6 6 6-6",
   chat:"M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z",chats:"M4 4h10a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2v3l-4-3h-4a2 2 0 0 1-1.8-1.1",
   star:"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z",spark:"M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8",
@@ -1562,10 +1595,15 @@ function waBtn(text, label, cls = "btn btn-wa") {
   const h = waHref(text);
   return h ? `<a class="${cls}" href="${esc(h)}" target="_blank" rel="noopener">${ic("wa")}${esc(label)}</a>` : `<button type="button" class="${cls}" aria-disabled="true" data-act="wa-unset">${ic("wa")}${esc(label)}</button>`;
 }
+const CUR_IN = { USD: ["in US dollars", "en dollars américains", "بالدولار الأمريكي"], EUR: ["in euros", "en euros", "باليورو"], GBP: ["in British pounds", "en livres sterling", "بالجنيه الإسترليني"], CAD: ["in Canadian dollars", "en dollars canadiens", "بالدولار الكندي"], AED: ["in UAE dirhams", "en dirhams des Émirats", "بالدرهم الإماراتي"], SAR: ["in Saudi riyals", "en riyals saoudiens", "بالريال السعودي"], QAR: ["in Qatari riyals", "en riyals qataris", "بالريال القطري"], TND: ["in Tunisian dinars", "en dinars tunisiens", "بالدينار التونسي"], MAD: ["in Moroccan dirhams", "en dirhams marocains", "بالدرهم المغربي"] };
+const curIn = code => { const v = CUR_IN[code], i = LANGS.indexOf(S.lang); return v ? v[i] : (S.lang === "ar" ? "بعملة " : S.lang === "fr" ? "en " : "in ") + code; };
 function fmtPrice(v, cur) {
   const n = Number(String(v).replace(",", "."));
   if (v === "" || v == null || isNaN(n)) return null;
-  try { return new Intl.NumberFormat(LOCALE[S.lang], { style: "currency", currency: cur, maximumFractionDigits: cur === "DZD" ? 0 : 2 }).format(n); } catch (e) { return n + " " + cur; }
+  const frac = Number.isInteger(n) ? 0 : 2;
+  if (cur === "DZD") return new Intl.NumberFormat(LOCALE[S.lang], { maximumFractionDigits: 0 }).format(n) + (S.lang === "ar" ? " دج" : " DA");
+  if (cur === "USD" && S.lang === "en") return "$" + new Intl.NumberFormat("en-US", { minimumFractionDigits: frac, maximumFractionDigits: 2 }).format(n);
+  try { return new Intl.NumberFormat(LOCALE[S.lang], { style: "currency", currency: cur, minimumFractionDigits: frac, maximumFractionDigits: 2 }).format(n); } catch (e) { return n + " " + cur; }
 }
 const field = (id, label, input, err = "", hint = "") => `<div class="field"><label for="${id}">${label}</label>${input}${hint ? `<span class="hint" id="${id}-h">${hint}</span>` : ""}<span class="err" id="${id}-e" role="alert">${err}</span></div>`;
 function setErr(id, msg) { const el = $("#" + id), e = $("#" + id + "-e"); if (e) e.textContent = msg || ""; if (el) { if (msg) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid"); } }
@@ -1580,18 +1618,19 @@ function parseRoute() {
   if (V[h] && !["course", "resource", "nf"].includes(h)) return { name: h, key: h };
   return { name: "nf", key: h };
 }
-const NAV = ["courses", "about", "methods", "pricing", "resources", "contact"];
+const NAV = ["courses", "placement-test", "practice", "about", "pricing", "contact"];
+const navKey = n => "nav." + (n === "placement-test" ? "test" : n);
 function renderShell() {
   const l = S.lang;
   const langBtns = LANGS.map(x => `<button type="button" data-act="lang" data-v="${x}" aria-pressed="${x === l}" lang="${x}" title="${x === "en" ? "English" : x === "fr" ? "Français" : "العربية"}">${x === "ar" ? "ع" : x.toUpperCase()}</button>`).join("");
   $("#hdr").innerHTML = `<div class="wrap hdr-in"><a href="#home" aria-label="English with Elyes — ${esc(t("nav.home"))}" style="text-decoration:none">${logoHTML()}</a>
-  <nav class="nav" aria-label="Main">${NAV.map(n => `<a href="#${n}" data-nav="${n}">${esc(t("nav." + n))}</a>`).join("")}</nav>
-  <div class="hdr-r"><div class="langs" role="group" aria-label="${esc(t("nav.lang"))}">${langBtns}</div><a class="btn btn-y btn-sm" href="#book">${esc(t("nav.book"))}</a>
+  <nav class="nav" aria-label="Main">${NAV.map(n => `<a href="#${n}" data-nav="${n}">${esc(t(navKey(n)))}</a>`).join("")}</nav>
+  <div class="hdr-r"><div class="langs" role="group" aria-label="${esc(t("nav.lang"))}">${langBtns}</div><a class="ig-b" href="${esc(igHref())}" target="_blank" rel="noopener" aria-label="Instagram @${esc(igHandle())}" title="Instagram @${esc(igHandle())}">${ic("instagram")}</a><a class="btn btn-y btn-sm" href="#book">${esc(t("nav.bookShort"))}</a>
   <button class="menu-b" type="button" data-act="menu" aria-expanded="false" aria-controls="mnav" aria-label="${esc(t("nav.menu"))}">${ic("menu")}</button></div></div>
-  <nav class="mnav" id="mnav" aria-label="Mobile">${["home", ...NAV, "test", "practice", "parents", "student"].map(n => `<a href="#${n === "test" ? "placement-test" : n}">${esc(t("nav." + n))}${ic("arrow", "flipx")}</a>`).join("")}<a class="btn btn-y" href="#book">${esc(t("nav.book"))}</a></nav>`;
+  <nav class="mnav" id="mnav" aria-label="Mobile">${["home", ...NAV].map(n => `<a href="#${n}">${esc(t(navKey(n)))}${ic("arrow", "flipx")}</a>`).join("")}<a class="mnav-ig" href="${esc(igHref())}" target="_blank" rel="noopener">${ic("instagram")}<span class="ltr">Instagram @${esc(igHandle())}</span></a><a class="btn btn-y" href="#book">${esc(t("nav.book"))}</a></nav>`;
   const yr = new Date().getFullYear();
   $("#ftr").innerHTML = `<div class="wrap"><div class="ftr-g"><div><a href="#home" style="text-decoration:none">${logoHTML()}</a><p class="ftr-msg">${esc(t("brand.final"))}</p><p style="margin:0 0 14px;color:#FFC93C;font-weight:600">${esc(t("brand.slogan"))}</p><div class="langs" role="group" aria-label="${esc(t("nav.lang"))}">${langBtns}</div></div>
-  <div><h4>${esc(t("footer.learn"))}</h4><ul><li><a href="#courses">${esc(t("nav.courses"))}</a></li><li><a href="#placement-test">${esc(t("nav.test"))}</a></li><li><a href="#practice">${esc(t("nav.practice"))}</a></li><li><a href="#resources">${esc(t("nav.resources"))}</a></li><li><a href="#student">${esc(t("nav.student"))}</a></li></ul></div>
+  <div><h4>${esc(t("footer.learn"))}</h4><ul><li><a href="#courses">${esc(t("nav.courses"))}</a></li><li><a href="#placement-test">${esc(t("nav.test"))}</a></li><li><a href="#practice">${esc(t("nav.practice"))}</a></li><li><a href="#resources">${esc(t("nav.resources"))}</a></li>${Store.mode !== "local" ? `<li><a href="#student">${esc(t("nav.student"))}</a></li>` : ""}</ul></div>
   <div><h4>${esc(t("footer.about"))}</h4><ul><li><a href="#about">${esc(t("nav.about"))}</a></li><li><a href="#methods">${esc(t("nav.methods"))}</a></li><li><a href="#pricing">${esc(t("nav.pricing"))}</a></li><li><a href="#parents">${esc(t("nav.parents"))}</a></li><li><a href="#book">${esc(t("nav.book"))}</a></li></ul></div>
   <div><h4>${esc(t("footer.contact"))}</h4><ul><li>${waNum() ? `<a href="${esc(waHref(t("wa.general")))}" target="_blank" rel="noopener">WhatsApp</a>` : `<a href="#contact">WhatsApp</a>`}</li><li><a href="${esc(igHref())}" target="_blank" rel="noopener">Instagram @${esc(igHandle())}</a></li>${S.set.email && emailOk(S.set.email) ? `<li><a href="mailto:${esc(S.set.email)}" class="ltr">${esc(S.set.email)}</a></li>` : ""}<li><a href="#contact">${esc(t("nav.contact"))}</a></li></ul></div></div>
   <div class="ftr-b"><span>© ${yr} English with Elyes. ${esc(t("footer.rights"))}</span><span><a href="#privacy">${esc(t("nav.privacy"))}</a>${Store.mode !== "local" ? ` · <a href="#admin">${esc(t("nav.admin"))}</a>` : ""}</span></div></div>`;
@@ -1601,7 +1640,7 @@ function renderShell() {
   updateNav();
 }
 function updateNav() {
-  const n = S.r.name === "course" ? "courses" : S.r.name === "resource" ? "resources" : S.r.name;
+  const n = ({ course: "courses", resource: "practice", resources: "practice", methods: "about" })[S.r.name] || S.r.name;
   $$("[data-nav]").forEach(a => a.dataset.nav === n ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   $("#waf").style.display = S.r.name === "admin" ? "none" : "";
 }
@@ -1715,38 +1754,31 @@ function passCard(d = {}) {
   <div class="pass-s"><b>${d.ref ? esc(t("pass.ref")) + "<br>" + esc(d.ref) : "English<br>with Elyes"}</b><div class="bars"></div></div></div>`;
 }
 
+function homeCourses() {
+  const all = items("courses"), picked = HOME_COURSES.map(id => all.find(c => c.id === id)).filter(Boolean);
+  return picked.concat(all.filter(c => !picked.includes(c))).slice(0, 6);
+}
 V.home = {
   html() {
     const groups = GROUPS.map((g, i) => {
-      const cs = items("courses").filter(c => (c.groups || []).includes(g)).slice(0, 3);
+      const rank = c => { if (c.id === "english-for-kids" || c.id === "english-for-teenagers") return -1; const i = HOME_COURSES.indexOf(c.id); return i < 0 ? 99 : i; };
+      const cs = items("courses").filter(c => (c.groups || []).includes(g)).sort((a, b) => rank(a) - rank(b)).slice(0, 3);
       return `<div class="card lift fcard"><span class="itile ${TILE[i]}">${ic(["star", "spark", "cap", "briefcase"][i])}</span><div><h3>${esc(t("grp." + g))}</h3><span class="age">${esc(t("grp." + g + ".age"))}</span></div><p class="muted" style="margin:0">${esc(t("grp." + g + ".d"))}</p>
       <ul>${cs.map(c => `<li><a href="#course-${esc(c.id)}">${ic("arrow", "flipx")}${esc(L(c.title))}</a></li>`).join("")}</ul><button type="button" class="btn btn-sm btn-o" data-act="cf-go" data-g="${g}">${esc(t("home.finder.see"))}</button></div>`;
     }).join("");
-    const photo = safeUrl(S.set.photo);
     const tst = testimonials();
     const realT = items("testimonials").some(x => x.published && x.consent);
-    const ipYes = S.set.inPerson === "yes";
     return `<section class="hero b-blue"><div class="wrap hero-g"><div>
       <h1>${esc(t("home.h1"))}</h1><p class="lead">${esc(t("home.sub"))}</p>
       <div class="ctas"><a class="btn btn-y" href="#courses">${esc(t("home.cta1"))}${ic("arrow", "flipx")}</a><a class="btn btn-g" href="#book">${esc(t("home.cta2"))}</a></div>
       <ul class="chips"><li>${ic("globe")}${esc(t("home.chip1"))}</li><li>${ic("users")}${esc(t("home.chip2"))}</li><li>${ic("chart")}${esc(t("home.chip3"))}</li><li>${ic("heart")}${esc(t("home.chip4"))}</li></ul>
     </div><div>${heroArt()}</div></div></section>
     <section class="band"><div class="wrap"><div class="sec-h"><h2>${esc(t("home.finder.title"))}</h2><p class="lead">${esc(t("home.finder.sub"))}</p></div><div class="grid g4">${groups}</div></div></section>
-    <section class="band b-soft"><div class="wrap split"><div class="photo">${photo ? `<img src="${esc(photo)}" alt="${esc(t("about.photo.alt"))}">` : `<div class="ph">${ic("user")}<b>Elyes</b><small>${esc(t("about.photo.ph"))}</small></div>`}</div>
-      <div><p class="kick">${esc(t("home.intro.k"))}</p><h2>${esc(t("brand.tagline"))}</h2><p class="lead">${esc(t("home.intro.p1"))}</p><p class="lead">${esc(t("home.intro.p2"))}</p><a class="btn btn-n" href="#about">${esc(t("home.intro.cta"))}${ic("arrow", "flipx")}</a></div></div></section>
-    <section class="band"><div class="wrap"><div class="sec-h"><h2>${esc(t("home.courses.title"))}</h2><p class="lead">${esc(t("home.courses.sub"))}</p></div>
-      <div class="grid g3">${items("courses").slice(0, 6).map(courseCard).join("")}</div><p style="margin-top:28px"><a class="btn btn-b" href="#courses">${esc(t("home.courses.all"))}${ic("arrow", "flipx")}</a></p></div></section>
-    <section class="band b-navy"><div class="wrap"><div class="sec-h"><h2>${esc(t("home.why.title"))}</h2></div><div class="why">${WHY.map(w => `<div><span class="itile">${ic(w.ic)}</span><h3>${esc(L(w.t))}</h3><p>${esc(L(w.d))}</p></div>`).join("")}</div></div></section>
-    <section class="band"><div class="wrap"><div class="sec-h"><h2>${esc(t("home.formats.title"))}</h2></div><div class="grid g2">
-      <div class="fmt on"><span class="itile t-blue" style="background:#fff">${ic("video")}</span><h3>${esc(t("online.t"))}</h3><p class="muted" style="margin:0">${esc(t("online.d"))}</p><ul><li>${ic("check")}${esc(t("online.p1"))}</li><li>${ic("check")}${esc(t("online.p2"))}</li><li>${ic("check")}${esc(t("online.p3"))}</li></ul><a class="btn btn-b" href="#book">${esc(t("nav.book"))}</a></div>
-      <div class="fmt ip"><span class="itile t-yellow" style="background:#fff">${ic("school")}</span><h3>${esc(t("inperson.t"))}</h3><p class="muted" style="margin:0">${esc(ipYes ? t("inperson.dyes") : t("inperson.d"))}</p><ul><li>${ic("check")}${esc(t("inperson.p1"))}</li><li>${ic("pin")}${esc(ipYes && S.set.city ? S.set.city : t("inperson.tbc"))}</li></ul><a class="btn btn-n" href="#contact">${esc(t("formats.ask"))}</a></div></div></div></section>
+    <section class="band b-soft"><div class="wrap"><div class="sec-h"><h2>${esc(t("home.courses.title"))}</h2><p class="lead">${esc(t("home.courses.sub"))}</p></div>
+      <div class="grid g3">${homeCourses().map(courseCard).join("")}</div><p style="margin-top:28px"><a class="btn btn-b" href="#courses">${esc(t("home.courses.all"))}${ic("arrow", "flipx")}</a></p></div></section>
+    ${tst ? `<section class="band"><div class="wrap"><div class="sec-h"><h2>${esc(t("home.testi.title"))}</h2>${realT ? "" : `<p class="phnote">${ic("info")}${esc(t("testi.ph.note"))}</p>`}</div><div class="grid g3">${tst}</div></div></section>` : ""}
     <section class="band b-yellow"><div class="wrap tband"><div><h2>${esc(t("home.test.title"))}</h2><p>${esc(t("home.test.sub"))}</p><div class="lvls">${LEVELS.map(l => `<span>${l}</span>`).join("")}</div></div><a class="btn btn-n" href="#placement-test">${esc(t("home.test.cta"))}${ic("arrow", "flipx")}</a></div></section>
-    <section class="band"><div class="wrap"><div class="sec-h"><h2>${esc(t("home.practice.title"))}</h2><p class="lead">${esc(t("home.practice.sub"))}</p></div><div class="grid g2">${wodCard()}${eodCard()}</div><p style="margin-top:28px"><a class="btn btn-b" href="#practice">${esc(t("home.practice.cta"))}${ic("arrow", "flipx")}</a></p></div></section>
-    ${tst ? `<section class="band b-soft"><div class="wrap"><div class="sec-h"><h2>${esc(t("home.testi.title"))}</h2>${realT ? "" : `<p class="phnote">${ic("info")}${esc(t("testi.ph.note"))}</p>`}</div><div class="grid g3">${tst}</div></div></section>` : ""}
-    <section class="band b-blue" style="--pass-bg:var(--blue)"><div class="wrap bookband"><div><h2>${esc(t("home.book.title"))}</h2><p class="lead">${esc(t("home.book.sub"))}</p><div class="ctas"><a class="btn btn-y" href="#book">${esc(t("home.cta2"))}${ic("arrow", "flipx")}</a>${waBtn(t("wa.hello"), t("book.waBtn"), "btn btn-g")}</div></div>${passCard()}</div></section>
-    <section class="band"><div class="wrap ig"><div><div class="igp"><div class="ring"><div>${LOGO}</div></div><div><b class="ltr" style="font-size:18px">@${esc(igHandle())}</b><br><span class="muted">${esc(t("brand.tagline"))}</span></div></div>
-      <h2 style="margin-top:22px">${esc(t("home.ig.title"))}</h2><p class="lead">${esc(t("home.ig.sub"))}</p><a class="btn btn-n" href="${esc(igHref())}" target="_blank" rel="noopener">${ic("instagram")}${esc(t("ig.follow"))}</a></div>
-      <div class="igt"><div class="i1"><small>${esc(t("wod.title"))}</small><b lang="en" dir="ltr">${esc(wod()[0])}</b></div><div class="i2"><small>${esc(t("eod.title"))}</small><b lang="en" dir="ltr">${esc(eod()[0])}</b></div><div class="i3"><small>${esc(t("tip.title"))}</small><b lang="en" dir="ltr" style="font-size:clamp(12.5px,1.35vw,16px);font-weight:600">${esc(tip())}</b></div></div></div></section>`;
+    <section class="band b-blue" style="--pass-bg:var(--blue)"><div class="wrap bookband"><div><h2>${esc(t("home.book.title"))}</h2><p class="lead">${esc(t("home.book.sub"))}</p><div class="ctas"><a class="btn btn-y" href="#book">${esc(t("home.cta2"))}${ic("arrow", "flipx")}</a>${waBtn(t("wa.hello"), t("book.waBtn"), "btn btn-g")}</div></div>${passCard()}</div></section>`;
   }
 };
 A["cf-go"] = el => { S.cf.g = el.dataset.g; S.cf.f = "all"; S.cf.q = ""; location.hash = "courses"; };
@@ -1795,19 +1827,25 @@ V.course = {
       <section><h2>${esc(t("c.learn"))}</h2><ul class="checks cols2">${LA(c.learn).map(o => `<li>${ic("check")}<span>${esc(o)}</span></li>`).join("")}</ul></section>
       <section><h2>${esc(t("c.method"))}</h2><div class="alert">${ic("bulb")}<span>${esc(L(c.method))}</span></div></section>
     </div><aside class="aside"><div class="card"><dl><div><dt>${esc(t("c.level"))}</dt><dd>${lvlSpan(c.levels)}</dd></div><div><dt>${esc(t("c.formats"))}</dt><dd>${fmts(c).map(f => esc(fmtLabel(f))).join(" · ")}</dd></div><div><dt>${esc(t("c.audience"))}</dt><dd>${(c.groups || []).map(g => esc(t("grp." + g))).join(", ")}</dd></div></dl></div>
-      <a class="btn btn-y" href="#book-${esc(c.id)}">${esc(t("c.book"))}${ic("arrow", "flipx")}</a>${waBtn(info, t("c.wa"))}<button type="button" class="btn btn-o" data-act="info" data-c="${esc(c.id)}">${ic("mail")}${esc(t("c.info"))}</button></aside></div></section>
+      <a class="btn btn-y" href="#book-${esc(c.id)}">${esc(t("c.book"))}${ic("arrow", "flipx")}</a>${waBtn(info, t("c.wa"))}<button type="button" class="btn btn-o" data-act="info" data-c="${esc(c.id)}">${ic("mail")}${esc(t("c.info"))}</button>${(c.groups || []).some(g => g === "kids" || g === "teens") ? `<a class="btn btn-t" href="#parents">${ic("shield")}${esc(t("c.parents"))}</a>` : ""}</aside></div></section>
     ${related.length ? `<section class="band b-soft"><div class="wrap"><h2>${esc(t("c.related"))}</h2><div class="grid g3" style="margin-top:20px">${related.map((x, i) => courseCard(x, idx + i + 1)).join("")}</div></div></section>` : ""}`;
   }
 };
 A.info = el => { const c = item("courses", el.dataset.c); S.ct = Object.assign(newContact(), S.ct || {}, { subject: "courses", message: (S.ct && S.ct.message) || (t("wa.info") + " " + (c ? L(c.title) : "")), done: null }); location.hash = "contact"; };
 
+function helloArt() {
+  return `<div class="photo hello" dir="ltr" aria-hidden="true"><div class="mono">${LOGO.replace("<svg", '<svg width="84" height="84"')}<b>Elyes</b><small>${esc(t("about.role"))}</small></div>
+  <span class="bub bub1 r" lang="en">Hello!</span><span class="bub bub2 l" lang="vi">Xin chào</span><span class="bub bub3 r" lang="fr">Bonjour</span><span class="bub bub4 l" lang="ar">مرحبا</span></div>`;
+}
 V.about = {
   title: () => t("nav.about"), desc: () => t("about.lead"),
   html() {
-    const photo = safeUrl(S.set.photo), quals = items("quals");
+    const photo = safeUrl(S.set.photo), quals = items("quals"), ipYes = S.set.inPerson === "yes";
     const qhtml = quals.length ? quals.map(q => `<div class="card qual"><span class="itile t-blue">${ic("cap")}</span><div><h3 style="margin:0 0 4px">${esc(L(q.title))}</h3><p class="muted" style="margin:0">${esc(L(q.detail))}</p></div></div>`).join("")
       : S.set.showPlaceholders ? [1, 2, 3].map(() => `<div class="card qual ph"><span class="itile t-navy">${ic("cap")}</span><div><b>${esc(t("about.quals.ph"))}</b></div></div>`).join("") : "";
-    return `<section class="band b-soft"><div class="wrap split"><div class="photo">${photo ? `<img src="${esc(photo)}" alt="${esc(t("about.photo.alt"))}">` : `<div class="ph">${ic("user")}<b>${esc(t("about.photo"))}</b><small>${esc(t("about.photo.ph"))}</small></div>`}</div>
+    const visual = photo ? `<div class="photo"><img src="${esc(photo)}" alt="${esc(t("about.photo.alt"))}"></div>`
+      : S.set.showPlaceholders ? `<div class="photo"><div class="ph">${ic("user")}<b>${esc(t("about.photo"))}</b><small>${esc(t("about.photo.ph"))}</small></div></div>` : helloArt();
+    return `<section class="band b-soft"><div class="wrap split">${visual}
       <div><p class="kick">${esc(t("nav.about"))}</p><h1>${esc(t("about.title"))}</h1><p class="lead">${esc(t("about.lead"))}</p><p class="quote" style="color:var(--blue2)">“${esc(t("brand.tagline"))}”</p><div class="ctas" style="margin:0"><a class="btn btn-y" href="#book">${esc(t("about.cta"))}</a>${waBtn(t("wa.general"), t("c.wa"), "btn btn-o")}</div></div></div></section>
     <section class="band"><div class="wrap split"><div><h2>${esc(t("about.story.t"))}</h2><p class="lead">${esc(L(S.set.story))}</p></div>
       <div class="route" dir="ltr"><svg viewBox="0 0 600 150" aria-hidden="true"><path d="M80 112C140 28 240 28 300 100C352 40 462 22 520 76" fill="none" stroke="#FFC93C" stroke-width="3" stroke-dasharray="2 11" stroke-linecap="round"/>
@@ -1815,9 +1853,12 @@ V.about = {
         <g transform="translate(520 76)" fill="none" stroke="#fff" stroke-width="3"><circle r="24"/><path d="M-24 0H24M0-24C12-12 12 12 0 24M0-24C-12-12-12 12 0 24"/></g>
         <g transform="translate(176 44) rotate(8)"><path d="M0 10L28 0L20 24L14 16Z" fill="#fff"/></g></svg>
         <div class="rl"><span>${esc(t("about.vn"))}<small>${esc(t("about.start"))}</small></span><span style="text-align:center">${esc(t("about.dz"))}<small>${esc(t("about.now"))}</small></span><span style="text-align:right">${esc(t("about.world"))}<small>${esc(t("about.next"))}</small></span></div></div></div></section>
-    <section class="band b-soft"><div class="wrap"><div class="sec-h"><h2>${esc(t("about.values.t"))}</h2></div><div class="grid g3">${VALUES.map((v, i) => `<div class="card val"><span class="itile ${TILE[i % 4]}">${ic(v.ic)}</span><div><h3>${esc(L(v.t))}</h3><p>${esc(L(v.d))}</p></div></div>`).join("")}</div></div></section>
-    ${qhtml ? `<section class="band"><div class="wrap"><div class="sec-h"><h2>${esc(t("about.quals.t"))}</h2><p class="muted">${esc(t("about.quals.note"))}</p></div><div class="grid g3">${qhtml}</div></div></section>` : ""}
-    <section class="band b-navy"><div class="wrap tband"><div><h2>${esc(t("home.book.title"))}</h2><p style="color:#DCE5FF">${esc(t("home.book.sub"))}</p></div><a class="btn btn-y" href="#book">${esc(t("about.cta"))}${ic("arrow", "flipx")}</a></div></section>`;
+    <section class="band b-navy"><div class="wrap"><div class="sec-h"><h2>${esc(t("home.why.title"))}</h2></div><div class="why">${WHY.map(w => `<div><span class="itile">${ic(w.ic)}</span><h3>${esc(L(w.t))}</h3><p>${esc(L(w.d))}</p></div>`).join("")}</div></div></section>
+    <section class="band"><div class="wrap"><div class="sec-h"><h2>${esc(t("home.formats.title"))}</h2></div><div class="grid g2">
+      <div class="fmt on"><span class="itile t-blue" style="background:#fff">${ic("video")}</span><h3>${esc(t("online.t"))}</h3><p class="muted" style="margin:0">${esc(t("online.d"))}</p><ul><li>${ic("check")}${esc(t("online.p1"))}</li><li>${ic("check")}${esc(t("online.p2"))}</li><li>${ic("check")}${esc(t("online.p3"))}</li></ul><a class="btn btn-b" href="#book">${esc(t("nav.book"))}</a></div>
+      <div class="fmt ip"><span class="itile t-yellow" style="background:#fff">${ic("school")}</span><h3>${esc(t("inperson.t"))}</h3><p class="muted" style="margin:0">${esc(ipYes ? t("inperson.dyes") : t("inperson.d"))}</p><ul><li>${ic("check")}${esc(t("inperson.p1"))}</li><li>${ic("pin")}${esc(ipYes && S.set.city ? S.set.city : t("inperson.tbc"))}</li></ul><a class="btn btn-n" href="#contact">${esc(t("formats.ask"))}</a></div></div></div></section>
+    ${qhtml ? `<section class="band b-soft"><div class="wrap"><div class="sec-h"><h2>${esc(t("about.quals.t"))}</h2><p class="muted">${esc(t("about.quals.note"))}</p></div><div class="grid g3">${qhtml}</div></div></section>` : ""}
+    <section class="band b-yellow"><div class="wrap tband"><div><h2>${esc(t("home.book.title"))}</h2><p>${esc(t("home.book.sub"))}</p></div><div class="row"><a class="btn btn-n" href="#book">${esc(t("about.cta"))}${ic("arrow", "flipx")}</a><a class="btn btn-o" href="#methods">${esc(t("about.how"))}</a></div></div></section>`;
   }
 };
 
@@ -1835,21 +1876,26 @@ V.methods = {
   }
 };
 
+const pricingSub = () => t("pricing.sub").replace("{intl}", curIn(S.set.intlCurrency || "USD"));
 V.pricing = {
-  title: () => t("nav.pricing"), desc: () => t("pricing.sub"),
+  title: () => t("nav.pricing"), desc: pricingSub,
   html() {
     if (!S.cur) S.cur = LS.get("cur", userTZ === "Africa/Algiers" ? "local" : "intl");
-    const code = S.cur === "local" ? "DZD" : (S.set.intlCurrency || "EUR");
+    const intl = S.set.intlCurrency || "USD", code = S.cur === "local" ? "DZD" : intl;
     const plans = items("plans");
-    return `<section class="phero b-sky"><div class="wrap"><h1>${esc(t("pricing.title"))}</h1><p class="lead">${esc(t("pricing.sub"))}</p>
-      <div class="row" style="margin-top:18px"><span class="flabel">${esc(t("cur.label"))}</span><div class="seg" role="group" aria-label="${esc(t("cur.label"))}"><button type="button" data-act="cur" data-v="local" aria-pressed="${S.cur === "local"}">${esc(t("cur.local"))}</button><button type="button" data-act="cur" data-v="intl" aria-pressed="${S.cur === "intl"}">${esc(t("cur.intl"))} (${esc(S.set.intlCurrency || "EUR")})</button></div></div></div></section>
+    const methods = PAY_METHODS.map((m, i) => `<div class="card pay"><span class="itile ${["t-teal", "t-yellow", "t-blue"][i % 3]}">${ic(m.ic)}</span><div><h3>${esc(L(m.t))}</h3><span class="tag ${m.where === "dz" ? "t" : "b"}">${esc(t(m.where === "dz" ? "pay.dz" : "pay.abroad"))}</span><p class="muted">${esc(L(m.d))}</p></div></div>`).join("");
+    const rules = [["cal", "pay.when"], ["clock", "pay.cancel"], ["chat", "pay.details"]].map(([i, k]) => `<div class="prule">${ic(i)}<div><b>${esc(t(k + ".t"))}</b><p>${esc(t(k + ".d"))}</p></div></div>`).join("");
+    return `<section class="phero b-sky"><div class="wrap"><h1>${esc(t("pricing.title"))}</h1><p class="lead">${esc(pricingSub())}</p>
+      <div class="row" style="margin-top:18px"><span class="flabel">${esc(t("cur.label"))}</span><div class="seg" role="group" aria-label="${esc(t("cur.label"))}"><button type="button" data-act="cur" data-v="local" aria-pressed="${S.cur === "local"}">${esc(t("cur.local"))}</button><button type="button" data-act="cur" data-v="intl" aria-pressed="${S.cur === "intl"}">${esc(t("cur.intl"))} (${esc(intl)})</button></div></div></div></section>
     <section class="band"><div class="wrap"><div class="grid g3">${plans.map(p => {
       const v = S.cur === "local" ? p.priceDZD : p.priceIntl, pr = fmtPrice(v, code);
       return `<div class="card plan ${p.featured ? "ft" : ""}">${p.featured ? `<span class="ft-t">${esc(t("plan.featured"))}</span>` : ""}<h3 style="margin:0">${esc(L(p.name))}</h3><p class="muted" style="margin:0">${esc(L(p.desc))}</p>
-      ${pr ? `<div class="price ltr" style="direction:ltr">${esc(pr)} <small>${esc(t("unit." + (p.unit || "lesson")))}</small></div>` : `<div class="price req">${esc(t("price.request"))}</div>`}
-      <ul class="checks">${LA(p.features).map(f => `<li>${ic("check")}<span>${esc(f)}</span></li>`).join("")}</ul><a class="btn ${p.featured ? "btn-y" : "btn-o"}" href="#book">${esc(t("plan.choose"))}</a></div>`;
+      ${pr ? `<div class="price"><bdi>${esc(pr)}</bdi> <small>${esc(t("unit." + (p.unit || "lesson")))}</small></div>` : `<div class="price req">${esc(t("price.request"))}</div>`}
+      <ul class="checks">${LA(p.features).map(f => `<li>${ic("check")}<span>${esc(f)}</span></li>`).join("")}</ul><a class="btn ${p.featured ? "btn-y" : "btn-o"}" href="#book${p.course && item("courses", p.course) ? "-" + esc(p.course) : ""}">${esc(t("plan.choose"))}</a></div>`;
     }).join("")}</div><div class="alert y" style="margin-top:24px">${ic("info")}<span>${esc(t("pricing.note"))}</span></div></div></section>
-    <section class="band b-soft"><div class="wrap" style="max-width:860px"><h2>${esc(t("faq.title"))}</h2><div style="margin-top:14px">${items("faqs").map(f => `<details class="faq"><summary>${esc(L(f.q))}${ic("chev")}</summary><p>${esc(L(f.a))}</p></details>`).join("")}</div></div></section>`;
+    <section class="band b-soft" id="pay"><div class="wrap"><div class="sec-h"><h2>${esc(t("pay.title"))}</h2><p class="lead">${esc(t("pay.sub"))}</p></div>
+      <div class="grid g3">${methods}</div><div class="prules">${rules}</div></div></section>
+    <section class="band"><div class="wrap" style="max-width:860px"><h2>${esc(t("faq.title"))}</h2><div style="margin-top:14px">${items("faqs").map(f => `<details class="faq"><summary>${esc(L(f.q))}${ic("chev")}</summary><p>${esc(L(f.a))}</p></details>`).join("")}</div></div></section>`;
   }
 };
 A.cur = el => { S.cur = el.dataset.v; LS.set("cur", S.cur); render(); };
@@ -1915,10 +1961,13 @@ function filteredRes() {
   return items("resources").filter(r => (S.rf.lv === "all" || r.level === S.rf.lv) && (S.rf.cat === "all" || r.cat === S.rf.cat) && (!q || (r.title + " " + r.summary + " " + (r.body || "")).toLowerCase().includes(q)));
 }
 const resCard = (r, i) => `<a class="card lift rcard" href="#resource-${esc(r.id)}"><div class="ccard-top"><span class="itile ${TILE[CATS.indexOf(r.cat) % 4]}">${ic(CAT_IC[r.cat] || "book")}</span><span class="lvl">${esc(r.level)}</span></div><h3 lang="en" dir="ltr">${esc(r.title)}</h3><p lang="en" dir="ltr">${esc(r.summary)}</p><span class="meta"><span>${esc(t("cat." + r.cat))}</span><span class="ltr">${esc(r.mins || 3)} ${esc(t("res.min"))}</span></span></a>`;
-function renderResGrid() {
-  const g = $("#r-grid"); if (!g) return; const list = filteredRes();
-  g.innerHTML = list.length ? list.map(resCard).join("") : `<div class="empty" style="grid-column:1/-1">${ic("search")}${esc(t("res.none"))}</div>`;
+const RES_PAGE = 6;
+function renderResGrid(focusFrom) {
+  const g = $("#r-grid"); if (!g) return; const list = filteredRes(), n = S.rf.n || RES_PAGE;
+  g.innerHTML = list.length ? list.slice(0, n).map(resCard).join("") : `<div class="empty" style="grid-column:1/-1">${ic("search")}${esc(t("res.none"))}</div>`;
   $("#r-count").textContent = list.length + " " + t("res.results");
+  const more = $("#r-more"); if (more) more.innerHTML = list.length > n ? `<button type="button" class="btn btn-o" data-act="r-more">${ic("plus")}${esc(t("res.more"))} <span class="muted ltr">(${list.length - n})</span></button>` : "";
+  if (focusFrom != null) { const c = $$("#r-grid .rcard")[focusFrom]; if (c) c.focus(); }
   $$("[data-act=rf]").forEach(b => b.setAttribute("aria-pressed", String(S.rf[b.dataset.k] === b.dataset.v)));
 }
 V.resources = {
@@ -1929,11 +1978,12 @@ V.resources = {
     <div class="searchbox" style="max-width:520px">${ic("search")}<label class="sr" for="r-q">${esc(t("res.search"))}</label><input id="r-q" class="inp" type="search" placeholder="${esc(t("res.search"))}" value="${esc(S.rf.q)}"></div>
     <div class="filters" role="group" aria-label="${esc(t("c.level"))}">${["all", ...LEVELS].map(l => `<button type="button" class="pill" data-act="rf" data-k="lv" data-v="${l}" aria-pressed="${S.rf.lv === l}">${esc(l === "all" ? t("res.allLevels") : l)}</button>`).join("")}</div>
     <div class="filters" role="group" aria-label="${esc(t("res.allCats"))}">${["all", ...CATS].map(c => `<button type="button" class="pill" data-act="rf" data-k="cat" data-v="${c}" aria-pressed="${S.rf.cat === c}">${c === "all" ? "" : ic(CAT_IC[c])}${esc(c === "all" ? t("res.allCats") : t("cat." + c))}</button>`).join("")}</div>
-    </div><p class="small muted" id="r-count" aria-live="polite"></p><div class="grid g3" id="r-grid"></div></div></section>`;
+    </div><p class="small muted" id="r-count" aria-live="polite"></p><div class="grid g3" id="r-grid"></div><div id="r-more" style="margin-top:24px;text-align:center"></div></div></section>`;
   },
-  mount() { renderResGrid(); $("#r-q").addEventListener("input", e => { S.rf.q = e.target.value; renderResGrid(); }); }
+  mount() { renderResGrid(); $("#r-q").addEventListener("input", e => { S.rf.q = e.target.value; S.rf.n = RES_PAGE; renderResGrid(); }); }
 };
-A.rf = el => { S.rf[el.dataset.k] = el.dataset.v; renderResGrid(); };
+A.rf = el => { S.rf[el.dataset.k] = el.dataset.v; S.rf.n = RES_PAGE; renderResGrid(); };
+A["r-more"] = () => { const from = S.rf.n || RES_PAGE; S.rf.n = from + RES_PAGE; renderResGrid(from); };
 
 const printable = (title, inner) => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>body{font:16px/1.6 Arial,sans-serif;max-width:780px;margin:32px auto;padding:0 20px;color:#0B1B3F}h1{color:#2453E6;margin-bottom:4px}h2{margin-top:28px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #CCD3E0;padding:6px 10px;text-align:left}th{background:#EAF0FF}li{margin-bottom:10px}footer{margin-top:40px;color:#667;font-size:13px;border-top:1px solid #ddd;padding-top:10px}</style></head><body><h1>${esc(title)}</h1>${inner}<footer>English with Elyes · Instagram @${esc(igHandle())}</footer></body></html>`;
 function dlContent(r) {
@@ -2082,7 +2132,8 @@ V.practice = {
   html() {
     prInit();
     return `<section class="phero b-sky"><div class="wrap"><div class="row" style="justify-content:space-between;align-items:flex-end"><div><h1>${esc(t("practice.title"))}</h1><p class="lead">${esc(t("practice.sub"))}</p></div><span class="streak">${ic("flame")}<span class="ltr" id="streak-n">${stats().streak}</span> ${esc(t("pr.streak"))}</span></div></div></section>
-    <section class="band" style="padding-top:28px"><div class="wrap"><div class="tabs" role="tablist" aria-label="${esc(t("practice.title"))}">${PR_TABS.map(([k, i]) => `<button type="button" role="tab" id="tab-${k}" aria-controls="pr-box" aria-selected="${S.pr.tab === k}" data-act="pr-tab" data-v="${k}">${ic(i)}${esc(t("pr.tab." + k))}</button>`).join("")}</div><div id="pr-box" role="tabpanel" aria-labelledby="tab-${S.pr.tab}"></div></div></section>`;
+    <section class="band" style="padding-top:28px"><div class="wrap"><div class="tabs" role="tablist" aria-label="${esc(t("practice.title"))}">${PR_TABS.map(([k, i]) => `<button type="button" role="tab" id="tab-${k}" aria-controls="pr-box" aria-selected="${S.pr.tab === k}" data-act="pr-tab" data-v="${k}">${ic(i)}${esc(t("pr.tab." + k))}</button>`).join("")}</div><div id="pr-box" role="tabpanel" aria-labelledby="tab-${S.pr.tab}"></div></div></section>
+    <section class="band b-soft"><div class="wrap tband"><div><h2>${esc(t("pr.more.t"))}</h2><p class="muted">${esc(t("pr.more.d"))}</p></div><a class="btn btn-b" href="#resources">${ic("book")}${esc(t("pr.more.cta"))}</a></div></section>`;
   },
   mount() { renderPractice(); }
 };
@@ -2366,7 +2417,7 @@ function renderBook() {
     ${row(t("book.who"), esc(t("who." + b.who)) + (b.learnerName ? " — " + esc(b.learnerName) : "") + (b.learnerAge ? ` (${esc(t("book.age"))} <span class="ltr">${esc(b.learnerAge)}</span>)` : ""), 0)}
     ${row(t("book.course"), esc(c ? L(c.title) : "—") + ` · <span class="ltr">${esc(b.level === "unsure" ? t("level.unsure") : b.level)}</span> · ${esc(fmtLabel(b.format))} · ${esc(b.type === "either" ? t("type.either") : t("fmt." + b.type))}`, 1)}
     ${row(t("book.when"), (sl.length ? sl.map(s => esc(slotLine(s, b.tz))).join("<br>") : "") + (b.flex ? (sl.length ? "<br>" : "") + esc(t("book.flexible")) : ""), 2)}
-    ${row(t("book.contact"), esc(isMinor(b) ? b.guardian + " (" + t("rel." + b.relation) + ")" : b.name) + "<br>" + [b.email, b.phone].filter(Boolean).map(x => `<span class="ltr">${esc(x)}</span>`).join(" · ") + "<br>" + esc(t("book.prefContact")) + ": " + esc(t("pref." + b.pref)) + (b.place ? "<br>" + esc(b.place) : "") + (b.msg ? `<br><span style="font-weight:400;white-space:pre-line">${esc(b.msg)}</span>` : ""), 3)}</dl>`;
+    ${row(t("book.contact"), esc(isMinor(b) ? b.guardian + " (" + t("rel." + b.relation) + ")" : b.name) + "<br>" + [b.email, b.phone].filter(Boolean).map(x => `<span class="ltr">${esc(x)}</span>`).join(" · ") + "<br>" + esc(t("book.prefContact")) + ": " + esc(t("pref." + b.pref)) + (b.place ? "<br>" + esc(b.place) : "") + (b.msg ? `<br><span style="font-weight:400;white-space:pre-line">${esc(b.msg)}</span>` : ""), 3)}</dl><div class="alert g" style="margin-top:16px">${ic("info")}<span>${esc(t("book.payNote"))}</span></div>`;
   }
   const last = b.step === 4;
   m.innerHTML = head + `<div id="bk-err" role="alert"></div>` + body + `<div class="qnav">${b.step > 0 ? `<button type="button" class="btn btn-o" data-act="bk-back">${ic("back", "flipx")}${esc(t("book.back"))}</button>` : "<span></span>"}<button type="button" class="btn ${last ? "btn-y" : "btn-b"}" data-act="${last ? "bk-submit" : "bk-next"}" id="bk-go">${esc(last ? (Store.canSubmit() ? t("book.submit") : t("book.prepare")) : t("book.next"))}${ic(last ? "plane" : "arrow", "flipx")}</button></div>`;
