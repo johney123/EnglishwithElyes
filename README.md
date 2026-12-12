@@ -21,5 +21,7 @@ within a few seconds.
 - **Search engines:** submit the site in Google Search Console and add `sitemap.xml` there.
 - **Own domain:** add it in Vercel under Project → Settings → Domains, then change the address in
   the `canonical` and `og:url` tags of `index.html`, in `robots.txt` and in `sitemap.xml`.
-- **Online bookings, teacher dashboard and student accounts** need a database. Open `/#admin` on
-  the live site for the Supabase setup steps and script.
+- **Online bookings and the teacher dashboard** use a Supabase database (the project URL and
+  public key are in `CONFIG` near the top of the script in `index.html`). It stores booking requests
+  and messages only, no student records. Sign in at `/#admin` with the administrator account.
+  The database script and setup steps are on that page, under "Go live".
