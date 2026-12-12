@@ -204,22 +204,25 @@ html[lang=fr] .hero h1{max-width:17ch}
 .tcard.ph .av{background:var(--line);color:var(--muted)}
 .phnote{display:inline-flex;gap:6px;align-items:center;font-size:13.5px;color:var(--muted);background:#fff;border:1px dashed #C9CFDC;border-radius:14px;padding:6px 12px;margin-bottom:18px}
 /* boarding pass */
+.pass-w{container-type:inline-size;width:100%;max-width:560px}
 .pass{display:grid;grid-template-columns:minmax(0,1fr) 150px;background:#fff;color:var(--navy);border-radius:24px;box-shadow:0 30px 60px -30px rgba(3,10,35,.7);overflow:hidden;max-width:560px;width:100%;direction:ltr;text-align:left}
 .pass-m{padding:22px 24px;display:grid;gap:14px}
 .pass-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;font-family:'Poppins',sans-serif}
 .pass-hd span{color:var(--blue);font-size:14px;font-weight:600}
 .pass-ft{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
-.pass-ft b{display:block;font-family:'Poppins',sans-serif;font-size:clamp(18px,2.4vw,24px);line-height:1.15}
+.pass-ft>div{min-width:0}
+.pass-ft b{display:block;font-family:'Poppins',sans-serif;font-size:clamp(17px,4.6cqi,24px);line-height:1.15;overflow-wrap:break-word;hyphens:auto}
 .pass-ft small,.pass-dt small{color:var(--muted);font-size:13px;display:block}
 .pass-ft .ic{color:var(--blue);width:28px;height:28px}
 .pass-dt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px dashed var(--line);padding-top:12px}
-.pass-dt b{font-size:15px;display:block;overflow-wrap:anywhere}
+.pass-dt b{font-size:15px;display:block;overflow-wrap:break-word;hyphens:auto}
 .pass-s{background:var(--yellow);position:relative;padding:20px 14px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:10px;border-left:2px dashed rgba(11,27,63,.35)}
 .pass-s::before,.pass-s::after{content:"";position:absolute;left:-13px;width:24px;height:24px;border-radius:50%;background:var(--pass-bg,var(--blue))}
 .pass-s::before{top:-12px}.pass-s::after{bottom:-12px}
 .pass-s b{font-family:'Poppins',sans-serif;font-size:15px;text-align:center}
 .bars{width:100%;height:56px;background:repeating-linear-gradient(90deg,var(--navy) 0 2px,transparent 2px 4px,var(--navy) 4px 7px,transparent 7px 9px,var(--navy) 9px 10px,transparent 10px 13px)}
-@media(max-width:480px){.pass{grid-template-columns:1fr}.pass-s{border-left:0;border-top:2px dashed rgba(11,27,63,.35);flex-direction:row}.pass-s::before,.pass-s::after{display:none}.bars{width:120px;height:40px}}
+@container (max-width:500px){.pass{grid-template-columns:1fr}.pass-s{border-left:0;border-top:2px dashed rgba(11,27,63,.35);flex-direction:row;padding:14px 20px}.pass-s::before,.pass-s::after{display:none}.bars{width:120px;height:40px}.pass-m{padding:20px}}
+@container (max-width:340px){.pass-dt{grid-template-columns:1fr 1fr}.pass-dt>div:first-child{grid-column:1/-1}}
 .bookband{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
 @media(max-width:900px){.bookband{grid-template-columns:1fr}}
 /* instagram */
@@ -1213,7 +1216,7 @@ const T = {
 "home.cta1":["Explore Our Courses","Découvrir nos cours","اكتشف دوراتنا"],"home.cta2":["Book Your First Lesson","Réservez votre premier cours","احجز درسك الأول"],
 "home.chip1":["Online, worldwide","En ligne, partout dans le monde","عبر الإنترنت، من أي مكان"],"home.chip2":["Ages 6 to adult","Dès 6 ans et adultes","من 6 سنوات إلى الكبار"],"home.chip3":["Levels A1 to C2","Niveaux A1 à C2","المستويات من A1 إلى C2"],"home.chip4":["Mistakes welcome","Les erreurs sont bienvenues","الأخطاء مرحّب بها"],
 "city.algiers":["Algiers","Alger","الجزائر العاصمة"],"city.hanoi":["Hanoi","Hanoï","هانوي"],"city.paris":["Paris","Paris","باريس"],"city.london":["London","Londres","لندن"],"city.dubai":["Dubai","Dubaï","دبي"],
-"home.art":["Illustration: an open gateway looking out over world landmarks, with greetings in Vietnamese, French, Arabic and English.","Illustration : une porte ouverte sur des monuments du monde, avec des salutations en vietnamien, français, arabe et anglais.","رسم توضيحي: بوابة مفتوحة تطلّ على معالم من العالم، مع تحيات بالفيتنامية والفرنسية والعربية والإنجليزية."],
+"home.art":["Illustration: a globe rising from an open book, circled by a paper plane, with greetings in Vietnamese, French, Arabic and English.","Illustration : un globe qui sort d'un livre ouvert, entouré d'un avion en papier, avec des salutations en vietnamien, français, arabe et anglais.","رسم توضيحي: كرة أرضية تخرج من كتاب مفتوح، تدور حولها طائرة ورقية، مع تحيات بالفيتنامية والفرنسية والعربية والإنجليزية."],
 "home.finder.title":["Who is learning?","Qui apprend ?","من سيتعلّم؟"],"home.finder.sub":["Pick a learner and see the courses made for them.","Choisissez un profil et découvrez les cours adaptés.","اختر المتعلّم واكتشف الدورات المصمّمة له."],"home.finder.see":["See courses","Voir les cours","عرض الدورات"],
 "grp.kids":["Children","Enfants","الأطفال"],"grp.kids.age":["Ages 6–12","6–12 ans","من 6 إلى 12 سنة"],"grp.kids.d":["Playful lessons that build vocabulary, listening and first conversations.","Des cours ludiques pour enrichir le vocabulaire, l'écoute et les premières conversations.","دروس ممتعة تبني المفردات والاستماع والمحادثات الأولى."],
 "grp.teens":["Teenagers","Adolescents","المراهقون"],"grp.teens.age":["Ages 13–17","13–17 ans","من 13 إلى 17 سنة"],"grp.teens.d":["School support, grammar, vocabulary and real conversation practice.","Soutien scolaire, grammaire, vocabulaire et vraie pratique de l'oral.","دعم مدرسي وقواعد ومفردات وممارسة حقيقية للمحادثة."],
@@ -1700,37 +1703,31 @@ const fmts = c => (c.formats || []).filter(f => !(f === "inperson" && S.set.inPe
 const lvlSpan = s => `<span class="ltr">${esc(s)}</span>`;
 
 const SCENE = () => `<svg class="scene" viewBox="0 0 600 560" role="img" aria-label="${esc(t("home.art"))}">
-<defs><linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7EA6FF"/><stop offset="1" stop-color="#FFE3A1"/></linearGradient>
-<linearGradient id="gsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D6CF2"/><stop offset="1" stop-color="#1E46D0"/></linearGradient>
-<linearGradient id="gdoor" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1A3BB0"/><stop offset="1" stop-color="#2D58E6"/></linearGradient>
-<clipPath id="cin"><path d="M176 512V266a124 124 0 0 1 248 0V512Z"/></clipPath>
-<clipPath id="cring"><path clip-rule="evenodd" d="M140 512V262a160 160 0 0 1 320 0V512Z M176 512V266a124 124 0 0 1 248 0V512Z"/></clipPath></defs>
+<defs><radialGradient id="gglobe" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#A9C4FF"/><stop offset=".55" stop-color="#5A86F7"/><stop offset="1" stop-color="#2347C9"/></radialGradient>
+<clipPath id="cglobe"><circle cx="300" cy="268" r="158"/></clipPath></defs>
 <circle cx="300" cy="282" r="252" fill="#2F5EEC"/><circle cx="300" cy="282" r="192" fill="#3A6AF1" opacity=".55"/>
 <path d="M522 168l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#FFC93C"/><path d="M76 232l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#FFC93C"/>
 <circle cx="546" cy="408" r="5" fill="#fff" opacity=".7"/><circle cx="70" cy="118" r="4" fill="#fff" opacity=".6"/><circle cx="470" cy="96" r="3" fill="#fff" opacity=".7"/>
-<ellipse cx="300" cy="536" rx="240" ry="16" fill="#0A1736" opacity=".35"/>
-<g clip-path="url(#cin)"><rect x="170" y="130" width="260" height="390" fill="url(#gsky)"/>
-<circle cx="300" cy="372" r="76" fill="#FFE08A" opacity=".55"/><circle cx="300" cy="372" r="46" fill="#FFC93C"/>
-<g fill="#B5C9FF"><path transform="translate(184 312)" d="M25 0L27 14L28 30C30 52 36 78 50 120H38C35 104 30 96 25 96C20 96 15 104 12 120H0C14 78 20 52 22 30L23 14Z M15 44h20v4H15Z M8 76h34v4H8Z"/>
-<g transform="translate(236 302)"><path d="M3 130V44H23V130Z M1 44L13 22L25 44Z M10 22L13 3L16 22Z"/><circle cx="13" cy="57" r="6" fill="#E8EEFF"/></g>
-<path transform="translate(380 262)" d="M18 0L19.5 30L22 34L23 62L26 66L27 98L31 102L32 140L36 170H0L4 140L5 102L9 98L10 66L13 62L14 34L16.5 30Z"/></g>
-<g fill="#5B7DEA"><g transform="translate(262 282)"><path d="M35 0C42 40 44 100 40 150H30C26 100 28 40 35 0Z M33 8C20 42 10 100 5 150H17C20 100 26 48 33 8Z M37 8C50 42 60 100 65 150H53C50 100 44 48 37 8Z"/><ellipse cx="35" cy="58" rx="20" ry="5" fill="none" stroke="#5B7DEA" stroke-width="4"/></g>
-<g transform="translate(330 322)"><path d="M35 0L37.5 12H32.5Z M14 22Q35 12 56 22Q50 20 47 26H23Q20 20 14 22Z M26 26H44V36H26Z M6 44Q35 30 64 44Q56 41 52 48H18Q14 41 6 44Z M22 48H48V62H22Z M0 70Q35 54 70 70Q61 66 57 74H13Q9 66 0 70Z M18 74H52V110H18Z"/><path d="M30 110V97a5 5 0 0 1 10 0V110Z" fill="#E8EEFF"/></g></g>
-<rect x="170" y="432" width="260" height="90" fill="url(#gsea)"/>
-<path d="M286 446h28M291 458h18M295 470h10" stroke="#FFE08A" stroke-width="3" stroke-linecap="round" opacity=".8"/>
-<path d="M194 452h40M246 466h26M330 452h50M206 482h50M318 490h70" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/></g>
-<path fill-rule="evenodd" d="M140 512V262a160 160 0 0 1 320 0V512Z M176 512V266a124 124 0 0 1 248 0V512Z" fill="#0B1B3F"/>
-<rect x="300" y="90" width="170" height="430" fill="#000" opacity=".25" clip-path="url(#cring)"/>
-<path d="M141.5 512V262a158.5 158.5 0 0 1 158.5-158.5" fill="none" stroke="#3A5AA6" stroke-width="3"/>
-<path d="M285 99h30l-4 36h-22z" fill="#FFC93C"/><path d="M285 99h30l-1 6h-28z" fill="#FFE08A"/>
-<rect x="114" y="508" width="372" height="20" rx="10" fill="#0A1736"/><rect x="118" y="508" width="364" height="5" rx="2.5" fill="#263E78"/>
-<path d="M424 512 L556 530 L494 512Z" fill="#0A1736" opacity=".25"/>
-<path d="M424 512 L494 527 L494 302 C494 258 467 236 424 250 Z" fill="url(#gdoor)"/>
-<path d="M494 527V302C494 258 467 236 424 250" fill="none" stroke="#6087F6" stroke-width="3"/>
-<path d="M437 300 L482 293 V362 L437 368Z M437 394 L482 390 V470 L437 476Z" fill="#000" opacity=".14"/>
-<circle cx="484" cy="424" r="6" fill="#FFC93C"/>
-<path d="M300 382C252 302 206 224 130 178" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 11"/>
-<g transform="translate(76 142) rotate(-18)"><path d="M0 22L54 0L38 47L27 31Z" fill="#fff"/><path d="M27 31L54 0L21 27Z" fill="#C9D7FF"/></g></svg>`;
+<ellipse cx="300" cy="496" rx="230" ry="14" fill="#0A1736" opacity=".35"/>
+<g transform="rotate(-16 300 268)"><path d="M85 268A215 62 0 0 1 515 268" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 11"/></g>
+<circle cx="300" cy="268" r="158" fill="url(#gglobe)"/>
+<g clip-path="url(#cglobe)">
+<g fill="#8FE3CF"><path d="M270 160C300 150 330 165 326 190C345 200 352 230 340 250C350 280 335 320 312 345C300 360 288 340 286 318C282 296 262 290 262 268C246 262 238 240 252 224C246 205 252 178 270 160Z"/>
+<path d="M360 150C400 140 440 165 452 200C458 230 430 240 410 232C395 250 372 240 365 222C350 205 342 170 360 150Z"/>
+<path d="M170 190C190 172 222 178 226 204C230 226 212 236 208 256C214 284 200 318 184 330C170 312 168 284 158 262C150 236 152 206 170 190Z"/>
+<path d="M392 300C410 292 432 302 428 320C420 334 398 332 392 318Z"/></g>
+<g fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2"><ellipse cx="300" cy="268" rx="52" ry="158"/><ellipse cx="300" cy="268" rx="105" ry="158"/><path d="M300 110V426M140 213H460M140 268H460M140 323H460"/></g>
+<ellipse cx="246" cy="196" rx="62" ry="36" fill="#fff" opacity=".16" transform="rotate(-32 246 196)"/></g>
+<circle cx="300" cy="268" r="158" fill="none" stroke="#0B1B3F" stroke-width="6"/>
+<g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"><path d="M300 214Q362 150 420 224"/><path d="M300 214Q246 150 192 232"/><path d="M300 214Q286 186 282 172"/></g>
+<g stroke="#0B1B3F" stroke-width="3"><path d="M300 214c-8-10-12-16-12-22a12 12 0 0 1 24 0c0 6-4 12-12 22z" fill="#FFC93C"/><path d="M420 224c-7-9-10-14-10-19a10 10 0 0 1 20 0c0 5-3 10-10 19z" fill="#fff"/><path d="M192 232c-7-9-10-14-10-19a10 10 0 0 1 20 0c0 5-3 10-10 19z" fill="#fff"/><path d="M282 172c-6-8-9-12-9-17a9 9 0 0 1 18 0c0 5-3 9-9 17z" fill="#fff"/></g>
+<g transform="rotate(-16 300 268)"><path d="M85 268A215 62 0 0 0 515 268" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 11"/></g>
+<path d="M300 466C256 442 174 436 110 452L104 472C172 458 258 464 300 490C342 464 428 458 496 472L490 452C426 436 344 442 300 466Z" fill="#0B1B3F"/>
+<path d="M300 414C256 390 178 386 118 404L110 452C174 436 256 442 300 466Z" fill="#fff"/>
+<path d="M300 414C344 390 422 386 482 404L490 452C426 436 344 442 300 466Z" fill="#E8EEFF"/>
+<g fill="none" stroke="#C9D7FF" stroke-width="3" stroke-linecap="round"><path d="M140 412C190 400 248 402 284 420M138 428C188 416 246 418 284 436"/><path d="M460 412C410 400 352 402 316 420M462 428C412 416 354 418 316 436"/></g>
+<path d="M300 414V466" stroke="#9DB4F5" stroke-width="2"/>
+<g transform="translate(462 222) rotate(-22)"><path d="M0 22L54 0L38 47L27 31Z" fill="#fff"/><path d="M27 31L54 0L21 27Z" fill="#C9D7FF"/></g></svg>`;
 
 function heroArt() {
   const img = safeUrl(S.set.heroImage);
@@ -1764,10 +1761,10 @@ function testimonials() {
   return [1, 2, 3].map(() => `<figure class="card tcard ph" style="margin:0"><blockquote class="muted">${esc(t("testi.ph.text"))}</blockquote><figcaption class="who"><span class="av">${ic("user")}</span><span class="muted">${esc(t("testi.ph.name"))}</span></figcaption></figure>`).join("");
 }
 function passCard(d = {}) {
-  return `<div class="pass" role="img" aria-label="${esc(t("pass.title"))}"><div class="pass-m"><div class="pass-hd">${LOGO.replace("<svg", '<svg width="30" height="30"')}<span>${esc(t("pass.title"))}</span></div>
+  return `<div class="pass-w"><div class="pass" role="img" aria-label="${esc(t("pass.title"))}"><div class="pass-m"><div class="pass-hd">${LOGO.replace("<svg", '<svg width="30" height="30"')}<span>${esc(t("pass.title"))}</span></div>
   <div class="pass-ft"><div><small>${esc(t("pass.from"))}</small><b>${esc(t("pass.first"))}</b></div>${ic("plane")}<div style="text-align:right"><small>${esc(t("pass.to"))}</small><b>${esc(t("pass.conf"))}</b></div></div>
   <div class="pass-dt"><div><small>${esc(t("pass.course"))}</small><b>${esc(d.course || t("pass.any"))}</b></div><div><small>${esc(t("pass.level"))}</small><b>${esc(d.level || "A1 → C2")}</b></div><div><small>${esc(t("pass.format"))}</small><b>${esc(d.format || t("fmt.online"))}</b></div></div></div>
-  <div class="pass-s"><b>${d.ref ? esc(t("pass.ref")) + "<br>" + esc(d.ref) : "English<br>with Elyes"}</b><div class="bars"></div></div></div>`;
+  <div class="pass-s"><b>${d.ref ? esc(t("pass.ref")) + "<br>" + esc(d.ref) : "English<br>with Elyes"}</b><div class="bars"></div></div></div></div>`;
 }
 
 function homeCourses() {
