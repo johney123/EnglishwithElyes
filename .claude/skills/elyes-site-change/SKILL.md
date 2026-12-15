@@ -114,11 +114,15 @@ no reformatting, no "while I'm here" rewrites; a small diff is easy for the owne
 node .claude/skills/elyes-site-change/scripts/check_site.js .
 ```
 
-It takes about 40 seconds. It checks that the script compiles, that the head data and `vercel.json`
+It takes about a minute. It checks that the script compiles, that the head data and `vercel.json`
 are valid JSON, that every `T` text has three versions and every `{en,fr,ar}` text is complete, then
-opens all 14 pages in English, French and Arabic at desktop and phone widths and reports script
-errors, missing translation keys, pages that fall through to "not found", pages without a heading,
-sideways scrolling on phones and Arabic not being right-to-left. Exit code 0 means no problems.
+opens all 14 pages in English, French and Arabic at desktop (1280px), tablet (1024px) and phone
+(390px) widths. The phone visits from Algeria, so it sees prices in dinars; the others see dollars.
+It reports script errors, missing translation keys, pages that fall through to "not found", pages
+without a heading, sideways scrolling on phones and tablets (naming the element that's too wide),
+text cut off inside its box, and Arabic not being right-to-left. Exit code 0 means no problems.
+Use `--routes pricing,contact` to re-check only the pages you touched while fixing, then run the
+full check once at the end.
 
 - Fix every problem it reports, then run it again. If a problem was already there before your change,
   say so to the user instead of fixing it silently.
@@ -132,22 +136,28 @@ sideways scrolling on phones and Arabic not being right-to-left. Exit code 0 mea
 
 ## 5. Publish and report
 
-A commit on `main` is live within seconds. Write the commit message in plain words for the owner,
-like the existing history: a short title saying what changed for visitors
-(`Add a FAQ about refunds`), then a few `-` lines if there's more to say.
+A commit on `main` is live within seconds. The owner's standing rule: **always ask before anything
+goes live.** That holds even when the request itself says "publish", "make it live" or "update the
+site": those words say what they want in the end, not that they've seen and approved this exact
+change. Visitors and students see the site straight away, so the owner wants the last look.
 
-- If the user asked for the change to go live ("publish", "put it live", "update the site"), and nothing
-  in your instructions restricts you to another branch, commit to `main` and push.
-- If your session has to work on another branch, commit and push there, then ask the user whether to
-  put it live, since merging into `main` publishes it to everyone.
-- If you're unsure whether they want it live yet, ask. Publishing is the only step that visitors notice.
+1. Commit on a working branch, never on `main` (use the branch your session gives you, or create
+   one such as `site/<short-topic>`). Write the message in plain words, like the existing history: a
+   short title saying what changed for visitors (`Add a FAQ about refunds`), then a few `-` lines if
+   there's more to say. Pushing that branch is fine; it doesn't change the live site.
+2. Ask the owner, in a paragraph of its own at the end of your message, whether to put this change
+   live, naming it in a few words ("Shall I put the new group price, 1,000 DA, live now?").
+   Mention anything that stays wrong after publishing, such as a dashboard edit that hides it.
+3. Only after they say yes to that change, merge it into `main` and push. A yes covers the change they
+   saw; if you change anything after it, ask again.
 
 After it's on `main`, confirm it's live: `curl -s https://english-with-elyes.vercel.app/ | grep -c "<new text>"`
 (wait a few seconds and retry once if the old version is still served).
 
 Report to the user in plain language, no code or jargon:
 - what changed, on which page, and that it's in English, French and Arabic (quote the new wording if it's short);
-- whether it's live, or waiting for their OK;
+- that it's ready but not live yet, and the question asking whether to put it live (or, after they said
+  yes, that it's live now);
 - anything they must do themselves, such as a dashboard edit that hides the change (step 2), or a
   translation they may want a native speaker to read;
 - anything you noticed but didn't change.

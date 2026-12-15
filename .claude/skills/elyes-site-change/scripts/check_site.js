@@ -5,9 +5,11 @@
   Usage:  node check_site.js [repo-dir] [--shots <dir>] [--routes home,pricing] [--online]
 
   - Checks the inline script compiles.
-  - Opens every page in English, French and Arabic, at desktop (1280px) and phone (390px) width.
+  - Opens every page in English, French and Arabic, at desktop (1280px), tablet (1024px) and phone
+    (390px) width. The phone visits from Algeria, so prices show in dinars; the others show dollars.
   - Reports: script errors, missing translation keys, pages that fell through to "not found",
-    sideways scrolling on phones, and the Arabic page not being right-to-left.
+    sideways scrolling on phones and tablets, text cut off inside its box, and the Arabic page not
+    being right-to-left.
   - --shots <dir> saves a screenshot of each checked page (phone and desktop) for you to look at.
   - By default the database and other outside requests are blocked, so you see the built-in
     content in index.html. --online lets them through, to see what visitors see (dashboard edits
@@ -76,8 +78,9 @@ const server = http.createServer((req, res) => {
   if (shots) fs.mkdirSync(shots, { recursive: true });
   let checked = 0;
   for (const lang of ["en", "fr", "ar"]) {
-    for (const vp of [{ n: "desktop", width: 1280, height: 900 }, { n: "phone", width: 390, height: 844 }]) {
-      const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
+    // The phone visits as someone in Algeria (prices in dinars); desktop and tablet as someone abroad (dollars).
+    for (const vp of [{ n: "desktop", width: 1280, height: 900, tz: "Europe/Paris" }, { n: "tablet", width: 1024, height: 768, tz: "Europe/Paris" }, { n: "phone", width: 390, height: 844, tz: "Africa/Algiers" }]) {
+      const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, timezoneId: vp.tz });
       await ctx.addInitScript(l => { try { localStorage.setItem("ewe:lang", JSON.stringify(l)); } catch (e) {} }, lang);
       if (!online) await ctx.route(u => !u.href.startsWith(base) && !/fonts\.(googleapis|gstatic)\.com/.test(u.href), r => r.abort());
       const page = await ctx.newPage();
@@ -103,14 +106,24 @@ const server = http.createServer((req, res) => {
           const nf = document.querySelector("#main .nf");
           const sw = document.documentElement.scrollWidth, w = window.innerWidth;
           const wide = [];
-          if (sw > w + 1) document.querySelectorAll("#main *").forEach(el => { const b = el.getBoundingClientRect(); if ((b.right > w + 1 || b.left < -1) && b.width < w * 3 && wide.length < 4 && getComputedStyle(el).position !== "fixed") wide.push(el.tagName.toLowerCase() + (el.className && typeof el.className === "string" ? "." + el.className.split(" ")[0] : "") + " " + JSON.stringify((el.textContent || "").trim().slice(0, 40))); });
-          return { nf: !!nf, sw, w, wide, dir: document.documentElement.dir, lang: document.documentElement.lang, missing: [...(window.__missing || [])], h1: (document.querySelector("#main h1") || {}).textContent || "" };
+          if (sw > w + 1) document.querySelectorAll("#main *, #ftr *").forEach(el => { const b = el.getBoundingClientRect(); if (el.closest(".hp") || b.right <= 0 || b.left >= w) return; /* spam trap and other deliberately off-screen bits */ if ((b.right > w + 1 || b.left < -1) && b.width < w * 3 && wide.length < 4 && getComputedStyle(el).position !== "fixed") wide.push(el.tagName.toLowerCase() + (el.className && typeof el.className === "string" ? "." + el.className.split(" ")[0] : "") + " " + JSON.stringify((el.textContent || "").trim().slice(0, 40))); });
+          // Text cut off inside its own box (the box hides what doesn't fit, so the page doesn't scroll).
+          const clipped = [];
+          document.querySelectorAll("#main *, #ftr *").forEach(el => {
+            if (clipped.length >= 4 || !el.offsetParent || el.closest(".sr-only,.skip")) return;
+            const cs = getComputedStyle(el);
+            if (!/hidden|clip/.test(cs.overflowX) || cs.textOverflow === "ellipsis" || el.clientWidth < 20) return;
+            const ownText = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) || [...el.children].some(c => !c.children.length && (c.textContent || "").trim() && getComputedStyle(c).display.startsWith("inline"));
+            if (ownText && el.scrollWidth > el.clientWidth + 2) clipped.push(el.tagName.toLowerCase() + (typeof el.className === "string" && el.className ? "." + el.className.split(" ")[0] : "") + " " + JSON.stringify((el.textContent || "").trim().slice(0, 40)));
+          });
+          return { nf: !!nf, sw, w, wide, clipped, dir: document.documentElement.dir, lang: document.documentElement.lang, missing: [...(window.__missing || [])], h1: (document.querySelector("#main h1") || {}).textContent || "" };
         });
         const tag = `[${lang} ${vp.n} #${r}]`;
         if (st.nf) bad(`${tag} shows the "page not found" view`);
         if (!st.h1.trim()) bad(`${tag} has no main heading (h1)`);
         if (errs.length) bad(`${tag} script errors: ${[...new Set(errs)].slice(0, 3).join(" | ")}`);
-        if (vp.n === "phone" && st.sw > st.w + 1) bad(`${tag} scrolls sideways on a phone (page is ${st.sw}px wide on a ${st.w}px screen). Too wide: ${st.wide.join("; ") || "unknown element"}`);
+        if (st.clipped.length) bad(`${tag} text is cut off inside its box: ${st.clipped.join("; ")}`);
+        if (vp.n !== "desktop" && st.sw > st.w + 1) bad(`${tag} scrolls sideways on a ${vp.n} (page is ${st.sw}px wide on a ${st.w}px screen). Too wide: ${st.wide.join("; ") || "unknown element"}`);
         if (lang === "ar" && st.dir !== "rtl") bad(`${tag} Arabic page is not right-to-left`);
         if (shots) await page.screenshot({ path: path.join(shots, `${r}-${lang}-${vp.n}.png`), fullPage: true });
         checked++;
@@ -121,7 +134,7 @@ const server = http.createServer((req, res) => {
     }
   }
   await browser.close(); server.close();
-  console.log(`Checked ${checked} page views (${routes.length} pages x 3 languages x 2 screen sizes), ${online ? "with" : "without"} the database.`);
+  console.log(`Checked ${checked} page views (${routes.length} pages x 3 languages x 3 screen sizes), ${online ? "with" : "without"} the database.`);
   if (shots) console.log("Screenshots: " + path.resolve(shots));
   if (problems.length) { console.log("PROBLEMS:\n- " + [...new Set(problems)].join("\n- ")); process.exit(1); }
   console.log("No problems found.");
