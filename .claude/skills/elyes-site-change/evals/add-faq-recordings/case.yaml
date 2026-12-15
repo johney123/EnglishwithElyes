@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: add-faq-recordings
+expected_outcome: |
+  A new FAQ entry with English, French and Arabic question and answer is added to FAQS with a unique id and order, the site check passes, and the user gets a plain-language summary.

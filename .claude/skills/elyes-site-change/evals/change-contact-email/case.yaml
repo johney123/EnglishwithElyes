@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: change-contact-email
+expected_outcome: |
+  The old email is replaced in every copy (DEFAULT_SETTINGS, the JSON-LD in head, and README.md), nothing else changes, and the user is told about any dashboard site-settings edit that could override it.
