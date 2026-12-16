@@ -1,7 +1,7 @@
 ---
 name: elyes-site-change
 description: >-
-  Make any change to the English with Elyes website (index.html, the single-file site live at english-with-elyes.vercel.app) safely, from finding the right place to edit, through keeping English, French and Arabic in step, to checking it in a browser and putting it live. Use this whenever the user asks to change, add, remove, fix, translate, restyle or update anything on the site, even small things: a price, a course, a FAQ, a heading, a button, the WhatsApp number or email, a page, the menu, colours, the mobile layout, practice quizzes, the level test, the booking form, SEO tags, the domain. Use it even when they don't say "website" or "index.html" (for example "the group lesson should cost 1000 DA now" or "add a FAQ about refunds").
+  Make any change to the English with Elyes website (index.html, the single-file site live at english-with-elyes.vercel.app) safely, from finding the right place to edit, through keeping English, French and Arabic in step, to checking it in a browser and putting it live. Use this whenever the user asks to change, add, remove, fix, translate, restyle or update anything on the site, even small things: a price, a course, a FAQ, a heading, a button, the WhatsApp number or email, a page, the menu, colours, the mobile layout, practice quizzes, the level test, the booking form, SEO tags, the domain. Use it even when they don't say "website" or "index.html" (for example "the group lesson should cost 1000 DA now" or "add a FAQ about refunds"), and when they only describe how the site looks to them, such as colours, buttons, text size or spacing that looks wrong on their phone or laptop.
 ---
 
 # Changing the English with Elyes website
