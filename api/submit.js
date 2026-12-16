@@ -6,6 +6,11 @@
 // Neither value ever reaches the browser.
 
 const SUPABASE_URL = process.env.SUPABASE_URL || "https://zbwgsvunvivrfxlkskex.supabase.co";
+function envAny(name) {
+  if (process.env[name]) return process.env[name];
+  const k = Object.keys(process.env).find(x => x.toUpperCase() === name && process.env[x]);
+  return k ? process.env[k] : "";
+}
 const COLLECTIONS = ["bookings", "messages"];
 const MAX_BYTES = 15000;
 
@@ -26,7 +31,8 @@ async function readBody(req) {
 
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") { res.setHeader("Allow", "POST"); return reply(res, 405, "method"); }
-  const secret = process.env.TURNSTILE_SECRET_KEY, dbKey = process.env.SUPABASE_SECRET_KEY;
+  // Names are case-sensitive in Vercel; also accept any capitalisation (e.g. "TurnStile_Secret_Key").
+  const secret = envAny("TURNSTILE_SECRET_KEY"), dbKey = envAny("SUPABASE_SECRET_KEY");
   if (!secret || !dbKey) return reply(res, 503, "not_configured");
 
   let body;
