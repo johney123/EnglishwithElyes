@@ -487,6 +487,30 @@ pre.code{background:var(--navy);color:#E6ECFF;border-radius:16px;padding:16px;fo
 .nf .big{font-family:'Poppins',sans-serif;font-size:96px;font-weight:700;color:var(--blue);line-height:1}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{.hdr,.ftr,.wa-f,.toasts{display:none}}
+/* phone and tablet bottom bar */
+.tabbar{display:none}
+@media(max-width:1199px){
+.menu-b{display:none!important}
+.tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset-inline:0;bottom:0;z-index:46;background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -8px 22px -16px rgba(5,14,40,.35);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+.tabbar a,.tabbar button{display:grid;justify-items:center;align-content:center;gap:3px;min-height:54px;padding:2px;border:0;background:none;color:var(--muted);font:600 12px/1.2 var(--fb);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tabbar .tb-i{display:grid;place-items:center;width:40px;height:30px;border-radius:999px}
+.tabbar .ic{width:22px;height:22px}
+.tabbar [aria-current=page]{color:var(--blue2)}
+.tabbar [aria-current=page] .tb-i{background:var(--sky)}
+.tabbar .tb-book{color:var(--navy)}
+.tabbar .tb-book .tb-i{width:46px;height:46px;margin-top:-20px;background:var(--yellow);color:var(--navy);box-shadow:0 8px 16px -8px rgba(5,14,40,.5)}
+.tabbar .tb-book[aria-current=page] .tb-i{background:var(--yellow2)}
+.tabbar button[aria-expanded=true]{color:var(--blue2)}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+.wa-f{bottom:calc(80px + env(safe-area-inset-bottom,0px));width:54px;height:54px}
+.mnav.open{bottom:calc(66px + env(safe-area-inset-bottom,0px))}}
+.wa-f{transition:opacity .2s,transform .2s}
+body.hero-in .wa-f{opacity:0;transform:scale(.8);pointer-events:none}
+.filters.hf{margin-bottom:22px}
+.filters.hf small{font-weight:500;opacity:.75}
+.ts-box{margin:16px 0 4px;min-height:65px}
+@media print{.tabbar{display:none}}
+
 
 /* header Instagram link */
 .ig-b{width:42px;height:42px;border-radius:12px;display:inline-grid;place-items:center;color:var(--navy);background:var(--soft);flex:none}
@@ -512,6 +536,8 @@ body.menu-open{overflow:hidden}
 .mnav a > .ic:last-child{margin-inline-start:auto}
 
 </style>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <button type="button" class="skip" data-act="skip">Skip to content</button>
@@ -519,6 +545,7 @@ body.menu-open{overflow:hidden}
 <main id="main" tabindex="-1" style="outline:none"><section class="hero b-blue"><div class="wrap"><h1>English Is More Than a Language. It's Your Gateway to the World.</h1><p class="lead">Learn English with confidence through engaging, personalized lessons designed for children, teenagers and adults. From Algeria to the world, start speaking English your way.</p><noscript><p class="lead">Please turn on JavaScript to use the full site, or follow us on Instagram: @english_with_elyes</p></noscript></div></section></main>
 <footer class="ftr" id="ftr"></footer>
 <aside id="waf" aria-label="WhatsApp"></aside>
+<nav id="tabbar" class="tabbar" aria-label="Quick links"></nav>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <script>
 "use strict";
@@ -1275,7 +1302,7 @@ const T = {
 "handoff.note":["Online form storage isn't switched on for this site yet, so nothing is sent until you choose one of the options above.","L'enregistrement en ligne des formulaires n'est pas encore activé sur ce site : rien n'est envoyé tant que vous n'avez pas choisi une option ci-dessus.","لم يُفعَّل بعدُ حفظ النماذج عبر الإنترنت على هذا الموقع، لذا لن يُرسل شيء حتى تختار أحد الخيارات أعلاه."],
 "handoff.none":["WhatsApp and email details haven't been added yet. Copy your message and send it through Instagram.","Les coordonnées WhatsApp et e-mail n'ont pas encore été ajoutées. Copiez votre message et envoyez-le via Instagram.","لم تُضف بعدُ بيانات واتساب والبريد. انسخ رسالتك وأرسلها عبر إنستغرام."],"handoff.emailAt":["Email address:","Adresse e-mail :","عنوان البريد:"],"handoff.edit":["Edit message","Modifier le message","تعديل الرسالة"],
 "wa.notset":["WhatsApp number coming soon","Numéro WhatsApp bientôt disponible","رقم واتساب قريبًا"],"wa.float":["Chat on WhatsApp","Discuter sur WhatsApp","تحدّث عبر واتساب"],
-"book.title":["Book a lesson","Réserver un cours","احجز درسًا"],"book.sub":["Send a booking request in four short steps. Elyes will reply to confirm the time — nothing is fixed until you hear back.","Envoyez une demande de réservation en quatre étapes. Elyes vous répondra pour confirmer l'horaire : rien n'est fixé avant sa réponse.","أرسل طلب حجز في أربع خطوات قصيرة. سيردّ عليك إلياس لتأكيد الموعد، ولا شيء نهائي قبل ردّه."],
+"book.title":["Book a lesson","Réserver un cours","احجز درسًا"],"book.sub":["Send a booking request in five short steps. Elyes will reply to confirm the time — nothing is fixed until you hear back.","Envoyez une demande de réservation en cinq étapes. Elyes vous répondra pour confirmer l'horaire : rien n'est fixé avant sa réponse.","أرسل طلب حجز في خمس خطوات قصيرة. سيردّ عليك إلياس لتأكيد الموعد، ولا شيء نهائي قبل ردّه."],
 "book.or":["Prefer to chat?","Vous préférez discuter ?","تفضّل الدردشة؟"],"book.waBtn":["Book on WhatsApp","Réserver sur WhatsApp","احجز عبر واتساب"],
 "step.who":["Learner","Apprenant","المتعلّم"],"step.course":["Course","Cours","الدورة"],"step.time":["Time","Horaire","الموعد"],"step.contact":["Contact","Coordonnées","التواصل"],"step.review":["Review","Récapitulatif","المراجعة"],
 "book.who.q":["Who is the lesson for?","Pour qui est le cours ?","لمن الدرس؟"],"who.child":["A child (6–12)","Un enfant (6–12 ans)","طفل (6–12 سنة)"],"who.teen":["A teenager (13–17)","Un adolescent (13–17 ans)","مراهق (13–17 سنة)"],"who.university":["A university student","Un étudiant","طالب جامعي"],"who.adult":["An adult or professional","Un adulte ou professionnel","بالغ أو مهني"],
@@ -1329,7 +1356,7 @@ const T = {
 "notfound.t":["Page not found","Page introuvable","الصفحة غير موجودة"],"notfound.d":["The page you are looking for doesn't exist or has moved.","La page que vous cherchez n'existe pas ou a été déplacée.","الصفحة التي تبحث عنها غير موجودة أو نُقلت."],"notfound.home":["Back to home","Retour à l'accueil","العودة إلى الرئيسية"],
 "footer.learn":["Learn","Apprendre","تعلّم"],"footer.about":["About","À propos","من نحن"],"footer.contact":["Contact","Contact","تواصل"],"footer.rights":["All rights reserved.","Tous droits réservés.","جميع الحقوق محفوظة."],
 "copied":["Copied to clipboard","Copié dans le presse-papiers","تم النسخ"],"copyFail":["Copy didn't work here — select the text and copy it manually.","La copie n'a pas fonctionné : sélectionnez le texte et copiez-le manuellement.","لم ينجح النسخ هنا — حدّد النص وانسخه يدويًا."],"dl.done":["File saved","Fichier enregistré","تم حفظ الملف"],"dl.copied":["Downloads aren't available here, so the text was copied instead.","Le téléchargement n'est pas disponible ici, le texte a été copié à la place.","التحميل غير متاح هنا، لذا تم نسخ النص بدلًا منه."],
-"pay.title":["How to pay", "Comment payer", "طريقة الدفع"],"pay.sub":["You pay Elyes directly, in dinars or US dollars. Nothing is paid on this website.", "Vous payez Elyes directement, en dinars ou en dollars américains. Rien n'est payé sur ce site.", "تدفع لإلياس مباشرة، بالدينار أو بالدولار الأمريكي. لا يتمّ أي دفع على هذا الموقع."],"pay.dz":["In Algeria · DA", "En Algérie · DA", "في الجزائر · دج"],"pay.abroad":["Abroad · USD", "À l'étranger · USD", "خارج الجزائر · دولار"],"pay.when.t":["When to pay", "Quand payer", "متى تدفع"],"pay.when.d":["Before each lesson. Monthly courses and packages are paid at the start of the month.", "Avant chaque cours. Les cours mensuels et les forfaits se paient au début du mois.", "قبل كل درس. أما الدورات الشهرية والباقات فتُدفع في بداية الشهر."],"pay.cancel.t":["Cancelling or moving a lesson", "Annuler ou déplacer un cours", "إلغاء درس أو تغيير موعده"],"pay.cancel.d":["Free up to 24 hours before the lesson. With less notice, the lesson is charged.", "Gratuit jusqu'à 24 heures avant le cours. Avec un préavis plus court, le cours est dû.", "مجانًا حتى 24 ساعة قبل الدرس. وإذا كان الإشعار أقصر، يُحتسب الدرس."],"pay.details.t":["Payment details", "Coordonnées de paiement", "معلومات الدفع"],"pay.details.d":["Elyes sends them to you on WhatsApp once your booking is confirmed.", "Elyes vous les envoie sur WhatsApp une fois votre réservation confirmée.", "يرسلها إليك إلياس عبر واتساب بعد تأكيد حجزك."],"book.payNote":["You don't pay anything now. Elyes confirms your lesson first, then sends you the payment details on WhatsApp. Free cancellation up to 24 hours before.", "Vous ne payez rien maintenant. Elyes confirme d'abord votre cours, puis vous envoie les coordonnées de paiement sur WhatsApp. Annulation gratuite jusqu'à 24 heures avant.", "لا تدفع شيئًا الآن. يؤكّد إلياس درسك أولًا، ثم يرسل إليك معلومات الدفع عبر واتساب. الإلغاء مجاني حتى 24 ساعة قبل الدرس."],"about.role":["English teacher", "Professeur d'anglais", "أستاذ اللغة الإنجليزية"],"about.how":["See how I teach", "Découvrir ma méthode", "تعرّف على طريقتي في التدريس"],"pr.more.t":["Free lessons and worksheets", "Cours et fiches gratuits", "دروس وأوراق عمل مجانية"],"pr.more.d":["Short lessons, quizzes and printable worksheets, sorted by level.", "Des leçons courtes, des quiz et des fiches à imprimer, classés par niveau.", "دروس قصيرة واختبارات وأوراق عمل للطباعة، مرتّبة حسب المستوى."],"pr.more.cta":["Browse free lessons", "Voir les cours gratuits", "تصفّح الدروس المجانية"],"c.parents":["Information for parents", "Informations pour les parents", "معلومات للأولياء"],"res.more":["Show more", "Afficher plus", "عرض المزيد"],"nav.bookShort":["Book a lesson","Réserver","احجز درسًا"]
+"pay.title":["How to pay", "Comment payer", "طريقة الدفع"],"pay.sub":["You pay Elyes directly, in dinars or US dollars. Nothing is paid on this website.", "Vous payez Elyes directement, en dinars ou en dollars américains. Rien n'est payé sur ce site.", "تدفع لإلياس مباشرة، بالدينار أو بالدولار الأمريكي. لا يتمّ أي دفع على هذا الموقع."],"pay.dz":["In Algeria · DA", "En Algérie · DA", "في الجزائر · دج"],"pay.abroad":["Abroad · USD", "À l'étranger · USD", "خارج الجزائر · دولار"],"pay.when.t":["When to pay", "Quand payer", "متى تدفع"],"pay.when.d":["Before each lesson. Monthly courses and packages are paid at the start of the month.", "Avant chaque cours. Les cours mensuels et les forfaits se paient au début du mois.", "قبل كل درس. أما الدورات الشهرية والباقات فتُدفع في بداية الشهر."],"pay.cancel.t":["Cancelling or moving a lesson", "Annuler ou déplacer un cours", "إلغاء درس أو تغيير موعده"],"pay.cancel.d":["Free up to 24 hours before the lesson. With less notice, the lesson is charged.", "Gratuit jusqu'à 24 heures avant le cours. Avec un préavis plus court, le cours est dû.", "مجانًا حتى 24 ساعة قبل الدرس. وإذا كان الإشعار أقصر، يُحتسب الدرس."],"pay.details.t":["Payment details", "Coordonnées de paiement", "معلومات الدفع"],"pay.details.d":["Elyes sends them to you on WhatsApp once your booking is confirmed.", "Elyes vous les envoie sur WhatsApp une fois votre réservation confirmée.", "يرسلها إليك إلياس عبر واتساب بعد تأكيد حجزك."],"book.payNote":["You don't pay anything now. Elyes confirms your lesson first, then sends you the payment details on WhatsApp. Free cancellation up to 24 hours before.", "Vous ne payez rien maintenant. Elyes confirme d'abord votre cours, puis vous envoie les coordonnées de paiement sur WhatsApp. Annulation gratuite jusqu'à 24 heures avant.", "لا تدفع شيئًا الآن. يؤكّد إلياس درسك أولًا، ثم يرسل إليك معلومات الدفع عبر واتساب. الإلغاء مجاني حتى 24 ساعة قبل الدرس."],"about.role":["English teacher", "Professeur d'anglais", "أستاذ اللغة الإنجليزية"],"about.how":["See how I teach", "Découvrir ma méthode", "تعرّف على طريقتي في التدريس"],"pr.more.t":["Free lessons and worksheets", "Cours et fiches gratuits", "دروس وأوراق عمل مجانية"],"pr.more.d":["Short lessons, quizzes and printable worksheets, sorted by level.", "Des leçons courtes, des quiz et des fiches à imprimer, classés par niveau.", "دروس قصيرة واختبارات وأوراق عمل للطباعة، مرتّبة حسب المستوى."],"pr.more.cta":["Browse free lessons", "Voir les cours gratuits", "تصفّح الدروس المجانية"],"c.parents":["Information for parents", "Informations pour les parents", "معلومات للأولياء"],"res.more":["Show more", "Afficher plus", "عرض المزيد"],"nav.bookShort":["Book a lesson","Réserver","احجز درسًا"],"tab.book":["Book", "Réserver", "احجز"],"tab.menu":["Menu", "Menu", "القائمة"],"nav.quick":["Quick links", "Accès rapide", "روابط سريعة"],"ts.need":["Please complete the security check above the button.", "Veuillez valider la vérification de sécurité au-dessus du bouton.", "يرجى إكمال التحقق الأمني فوق الزر."]
 };
 
 /* ---------- Core: settings, helpers, icons, data layer, router ---------- */
@@ -1337,7 +1364,10 @@ const CONFIG = {
   /* Self-hosting with your own database: paste your Supabase project URL and anon key
      (Admin → Go live explains every step). Leave empty to run without a database. */
   supabaseUrl: "https://zbwgsvunvivrfxlkskex.supabase.co",
-  supabaseAnonKey: "sb_publishable_VrJQDNk4yVtLHxM_MSHbkQ_b5UVLoRE"
+  supabaseAnonKey: "sb_publishable_VrJQDNk4yVtLHxM_MSHbkQ_b5UVLoRE",
+  /* Spam check (Cloudflare Turnstile): paste the site key here once TURNSTILE_SECRET_KEY and
+     SUPABASE_SECRET_KEY are set in Vercel. Empty = forms save straight to the database as before. */
+  turnstileSiteKey: ""
 };
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -1511,8 +1541,13 @@ const Store = {
     if (this.mode === "supabase") { const { error } = await this.sb.from(PRIVATE_COLS.includes(col) ? "private_docs" : "content").delete().eq("collection", col).eq("id", id); if (error) throw error; return; }
     throw new Error("No database connected");
   },
-  async add(col, id, data) {
+  async add(col, id, data, opts = {}) {
     const body = clean(data);
+    if (this.mode === "supabase" && CONFIG.turnstileSiteKey && PRIVATE_COLS.includes(col)) {
+      const r = await fetch("/api/submit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ collection: col, id, data: body, token: opts.token || tsToken() }) });
+      if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.code || "HTTP " + r.status); }
+      return id;
+    }
     if (this.mode === "supabase") { const { error } = await this.sb.from("private_docs").insert({ collection: col, id, data: body }); if (error) throw error; return id; }
     await this.put(col, id, body); return id;
   },
@@ -1520,6 +1555,18 @@ const Store = {
 };
 function emit() { listeners.forEach(f => { try { f(); } catch (e) { console.error(e); } }); }
 function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = () => rej(new Error("Could not load " + src)); document.head.append(s); }); }
+const TS = { id: null, loading: null };
+const tsOn = () => !!CONFIG.turnstileSiteKey && Store.mode === "supabase";
+const tsBox = () => tsOn() ? `<div class="ts-box" id="ts-box"></div>` : "";
+async function tsMount() {
+  if (!tsOn() || !$("#ts-box")) return;
+  try {
+    if (!window.turnstile) { TS.loading = TS.loading || loadScript("https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"); await TS.loading; }
+    if (TS.id != null) { try { window.turnstile.remove(TS.id); } catch (e) {} }
+    const box = $("#ts-box"); if (box) TS.id = window.turnstile.render(box, { sitekey: CONFIG.turnstileSiteKey, language: S.lang, theme: "light" });
+  } catch (e) { console.warn(e); }
+}
+function tsToken() { try { return TS.id != null && window.turnstile ? window.turnstile.getResponse(TS.id) || "" : ""; } catch (e) { return ""; } }
 function applySettings() { S.set = { ...DEFAULT_SETTINGS, ...((S.ov.site && S.ov.site.settings) || {}) }; }
 function items(col, all = false) {
   const base = DEFAULTS[col] || [], ov = S.ov[col] || {}, ids = new Set();
@@ -1645,6 +1692,8 @@ function renderShell() {
   <div><h4>${esc(t("footer.about"))}</h4><ul><li><a href="#about">${esc(t("nav.about"))}</a></li><li><a href="#methods">${esc(t("nav.methods"))}</a></li><li><a href="#pricing">${esc(t("nav.pricing"))}</a></li><li><a href="#parents">${esc(t("nav.parents"))}</a></li><li><a href="#book">${esc(t("nav.book"))}</a></li></ul></div>
   <div><h4>${esc(t("footer.contact"))}</h4><ul><li>${waNum() ? `<a href="${esc(waHref(t("wa.general")))}" target="_blank" rel="noopener">WhatsApp</a>` : `<a href="#contact">WhatsApp</a>`}</li><li><a href="${esc(igHref())}" target="_blank" rel="noopener">Instagram @${esc(igHandle())}</a></li>${S.set.email && emailOk(S.set.email) ? `<li><a href="mailto:${esc(S.set.email)}" class="ltr">${esc(S.set.email)}</a></li>` : ""}<li><a href="#contact">${esc(t("nav.contact"))}</a></li></ul></div></div>
   <div class="ftr-b"><span>© ${yr} English with Elyes. ${esc(t("footer.rights"))}</span><span><a href="#privacy">${esc(t("nav.privacy"))}</a>${Store.mode !== "local" ? ` · <a href="#admin">${esc(t("nav.admin"))}</a>` : ""}</span></div></div>`;
+  const tb = $("#tabbar"); tb.setAttribute("aria-label", t("nav.quick"));
+  tb.innerHTML = [["home", "home", "nav.home"], ["courses", "book", "nav.courses"], ["pricing", "card", "nav.pricing"], ["book", "cal", "tab.book"]].map(([r, i, k]) => `<a href="#${r}" data-nav="${r}"${r === "book" ? ' class="tb-book"' : ""}><span class="tb-i">${ic(i)}</span><span class="tb-l">${esc(t(k))}</span></a>`).join("") + `<button type="button" class="tb-menu" data-act="menu" aria-expanded="false" aria-controls="mnav"><span class="tb-i">${ic("menu")}</span><span class="tb-l">${esc(t("tab.menu"))}</span></button>`;
   const wa = $("#waf");
   wa.innerHTML = waNum() ? `<a class="wa-f" href="${esc(waHref(t("wa.general")))}" target="_blank" rel="noopener" aria-label="${esc(t("wa.float"))}">${ic("wa")}</a>` : `<button class="wa-f" type="button" data-act="wa-unset" aria-label="${esc(t("wa.float"))}">${ic("wa")}</button>`;
   $(".skip").textContent = t("nav.skip");
@@ -1653,7 +1702,9 @@ function renderShell() {
 function updateNav() {
   const n = ({ course: "courses", resource: "practice", resources: "practice", methods: "about" })[S.r.name] || S.r.name;
   $$("[data-nav]").forEach(a => a.dataset.nav === n ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-  $("#waf").style.display = S.r.name === "admin" ? "none" : "";
+  $("#waf").style.display = ["admin", "book", "contact"].includes(S.r.name) ? "none" : "";
+  $("#tabbar").style.display = S.r.name === "admin" ? "none" : "";
+  if (S.r.name !== "home") { if (S.heroObs) { S.heroObs.disconnect(); S.heroObs = null; } document.body.classList.remove("hero-in"); }
 }
 function setMeta(title, desc) {
   document.title = title ? title + " — English with Elyes" : "English with Elyes — English courses online and in Algeria";
@@ -1677,13 +1728,14 @@ function render() {
   updateNav(); closeMenu();
   if (changed) { window.scrollTo(0, 0); if (S.booted) { const h = $("#main h1"); if (h) { h.setAttribute("tabindex", "-1"); h.style.outline = "none"; h.focus({ preventScroll: true }); } } }
 }
-function closeMenu() { const m = $("#mnav"), b = $(".menu-b"); if (m) m.classList.remove("open"); document.body.classList.remove("menu-open"); if (b) { b.setAttribute("aria-expanded", "false"); b.innerHTML = ic("menu"); } }
+function setMenu(open) { const m = $("#mnav"); if (!m) return; m.classList.toggle("open", open); document.body.classList.toggle("menu-open", open); $$('[data-act="menu"]').forEach(b => { b.setAttribute("aria-expanded", String(open)); (b.querySelector(".tb-i") || b).innerHTML = ic(open ? "x" : "menu"); }); }
+function closeMenu() { setMenu(false); }
 function setLang(l) {
   S.lang = LANGS.includes(l) ? l : "en"; LS.set("lang", S.lang);
   document.documentElement.lang = S.lang; document.documentElement.dir = S.lang === "ar" ? "rtl" : "ltr";
 }
 A.lang = el => { setLang(el.dataset.v); renderShell(); render(); };
-A.menu = el => { const m = $("#mnav"), open = !m.classList.contains("open"); m.classList.toggle("open", open); document.body.classList.toggle("menu-open", open); el.setAttribute("aria-expanded", String(open)); el.innerHTML = ic(open ? "x" : "menu"); };
+A.menu = () => setMenu(!$("#mnav").classList.contains("open"));
 A["wa-unset"] = () => { toast(t("wa.notset"), "err"); if (S.r.name !== "contact") location.hash = "contact"; };
 A.speak = el => speak(el.dataset.text, el);
 A.copy = el => copyText(el.dataset.text || ($(el.dataset.from) || {}).textContent || "");
@@ -1771,14 +1823,12 @@ function homeCourses() {
   const all = items("courses"), picked = HOME_COURSES.map(id => all.find(c => c.id === id)).filter(Boolean);
   return picked.concat(all.filter(c => !picked.includes(c))).slice(0, 6);
 }
+const homeRank = c => { if (c.id === "english-for-kids" || c.id === "english-for-teenagers") return -1; const i = HOME_COURSES.indexOf(c.id); return i < 0 ? 99 : i; };
+const homeGrid = g => (g === "all" ? homeCourses() : items("courses").filter(c => (c.groups || []).includes(g)).sort((a, b) => homeRank(a) - homeRank(b)).slice(0, 6)).map(courseCard).join("");
 V.home = {
   html() {
-    const groups = GROUPS.map((g, i) => {
-      const rank = c => { if (c.id === "english-for-kids" || c.id === "english-for-teenagers") return -1; const i = HOME_COURSES.indexOf(c.id); return i < 0 ? 99 : i; };
-      const cs = items("courses").filter(c => (c.groups || []).includes(g)).sort((a, b) => rank(a) - rank(b)).slice(0, 3);
-      return `<div class="card lift fcard"><span class="itile ${TILE[i]}">${ic(["star", "spark", "cap", "briefcase"][i])}</span><div><h3>${esc(t("grp." + g))}</h3><span class="age">${esc(t("grp." + g + ".age"))}</span></div><p class="muted" style="margin:0">${esc(t("grp." + g + ".d"))}</p>
-      <ul>${cs.map(c => `<li><a href="#course-${esc(c.id)}">${ic("arrow", "flipx")}${esc(L(c.title))}</a></li>`).join("")}</ul><button type="button" class="btn btn-sm btn-o" data-act="cf-go" data-g="${g}">${esc(t("home.finder.see"))}</button></div>`;
-    }).join("");
+    const hf = S.hf || "all";
+    const filters = ["all", ...GROUPS].map(g => `<button type="button" class="pill" data-act="hf" data-v="${g}" aria-pressed="${hf === g}">${esc(g === "all" ? t("filter.all") : t("grp." + g))}${g === "all" ? "" : ` <small>${esc(t("grp." + g + ".age"))}</small>`}</button>`).join("");
     const tst = testimonials();
     const realT = items("testimonials").some(x => x.published && x.consent);
     return `<section class="hero b-blue"><div class="wrap hero-g"><div>
@@ -1786,14 +1836,21 @@ V.home = {
       <div class="ctas"><a class="btn btn-y" href="#courses">${esc(t("home.cta1"))}${ic("arrow", "flipx")}</a><a class="btn btn-g" href="#book">${esc(t("home.cta2"))}</a></div>
       <ul class="chips"><li>${ic("globe")}${esc(t("home.chip1"))}</li><li>${ic("users")}${esc(t("home.chip2"))}</li><li>${ic("chart")}${esc(t("home.chip3"))}</li></ul>
     </div><div>${heroArt()}</div></div></section>
-    <section class="band"><div class="wrap"><div class="sec-h"><h2>${esc(t("home.finder.title"))}</h2><p class="lead">${esc(t("home.finder.sub"))}</p></div><div class="grid g4">${groups}</div></div></section>
-    <section class="band b-soft"><div class="wrap"><div class="sec-h"><h2>${esc(t("home.courses.title"))}</h2><p class="lead">${esc(t("home.courses.sub"))}</p></div>
-      <div class="grid g3">${homeCourses().map(courseCard).join("")}</div><p style="margin-top:28px"><a class="btn btn-b" href="#courses">${esc(t("home.courses.all"))}${ic("arrow", "flipx")}</a></p></div></section>
+    <section class="band b-soft"><div class="wrap"><div class="sec-h"><h2>${esc(t("home.finder.title"))}</h2><p class="lead">${esc(t("home.finder.sub"))}</p></div>
+      <div class="filters hf" role="group" aria-label="${esc(t("home.finder.title"))}">${filters}</div>
+      <div class="grid g3" id="hf-grid">${homeGrid(hf)}</div><p style="margin-top:28px"><a class="btn btn-b" href="#courses">${esc(t("home.courses.all"))}${ic("arrow", "flipx")}</a></p></div></section>
     ${tst ? `<section class="band"><div class="wrap"><div class="sec-h"><h2>${esc(t("home.testi.title"))}</h2>${realT ? "" : `<p class="phnote">${ic("info")}${esc(t("testi.ph.note"))}</p>`}</div><div class="grid g3">${tst}</div></div></section>` : ""}
     <section class="band b-yellow"><div class="wrap tband"><div><h2>${esc(t("home.test.title"))}</h2><p>${esc(t("home.test.sub"))}</p><div class="lvls">${LEVELS.map(l => `<span>${l}</span>`).join("")}</div></div><a class="btn btn-n" href="#placement-test">${esc(t("home.test.cta"))}${ic("arrow", "flipx")}</a></div></section>
     <section class="band b-blue" style="--pass-bg:var(--blue)"><div class="wrap bookband"><div><h2>${esc(t("home.book.title"))}</h2><p class="lead">${esc(t("home.book.sub"))}</p><div class="ctas"><a class="btn btn-y" href="#book">${esc(t("home.cta2"))}${ic("arrow", "flipx")}</a>${waBtn(t("wa.hello"), t("book.waBtn"), "btn btn-g")}</div></div>${passCard()}</div></section>`;
+  },
+  mount() {
+    const hero = $(".hero"); if (!hero || !("IntersectionObserver" in window)) return;
+    if (S.heroObs) S.heroObs.disconnect();
+    S.heroObs = new IntersectionObserver(([e]) => document.body.classList.toggle("hero-in", e.isIntersecting), { threshold: 0.15 });
+    S.heroObs.observe(hero);
   }
 };
+A.hf = el => { S.hf = el.dataset.v; $("#hf-grid").innerHTML = homeGrid(S.hf); $$("[data-act=hf]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === S.hf))); };
 A["cf-go"] = el => { S.cf.g = el.dataset.g; S.cf.f = "all"; S.cf.q = ""; location.hash = "courses"; };
 
 function filteredCourses() {
@@ -2391,9 +2448,9 @@ function renderBook() {
     ${row(t("book.contact"), esc(isMinor(b) ? b.guardian + " (" + t("rel." + b.relation) + ")" : b.name) + "<br>" + [b.email, b.phone].filter(Boolean).map(x => `<span class="ltr">${esc(x)}</span>`).join(" · ") + "<br>" + esc(t("book.prefContact")) + ": " + esc(t("pref." + b.pref)) + (b.place ? "<br>" + esc(b.place) : "") + (b.msg ? `<br><span style="font-weight:400;white-space:pre-line">${esc(b.msg)}</span>` : ""), 3)}</dl><div class="alert g" style="margin-top:16px">${ic("info")}<span>${esc(t("book.payNote"))}</span></div>`;
   }
   const last = b.step === 4;
-  m.innerHTML = head + `<div id="bk-err" role="alert"></div>` + body + `${last ? hpHTML() : ""}<div class="qnav">${b.step > 0 ? `<button type="button" class="btn btn-o" data-act="bk-back">${ic("back", "flipx")}${esc(t("book.back"))}</button>` : "<span></span>"}<button type="button" class="btn ${last ? "btn-y" : "btn-b"}" data-act="${last ? "bk-submit" : "bk-next"}" id="bk-go">${esc(last ? (Store.canSubmit() ? t("book.submit") : t("book.prepare")) : t("book.next"))}${ic(last ? "plane" : "arrow", "flipx")}</button></div>`;
+  m.innerHTML = head + `<div id="bk-err" role="alert"></div>` + body + `${last ? hpHTML() + tsBox() : ""}<div class="qnav">${b.step > 0 ? `<button type="button" class="btn btn-o" data-act="bk-back">${ic("back", "flipx")}${esc(t("book.back"))}</button>` : "<span></span>"}<button type="button" class="btn ${last ? "btn-y" : "btn-b"}" data-act="${last ? "bk-submit" : "bk-next"}" id="bk-go">${esc(last ? (Store.canSubmit() ? t("book.submit") : t("book.prepare")) : t("book.next"))}${ic(last ? "plane" : "arrow", "flipx")}</button></div>`;
   if (b.step === 2) onBkInput({ target: { dataset: { k: "tz" }, type: "select", value: b.tz, id: "bk-tz" } });
-  renderSide();
+  renderSide(); if (last) tsMount();
 }
 function renderSide() {
   const b = S.bk, s = $("#bk-side"); if (!s) return; const c = item("courses", b.course);
@@ -2434,6 +2491,7 @@ A["bk-addslot"] = () => { if (S.bk.slots.length < 3) S.bk.slots.push({ d: "", t:
 A["bk-rmslot"] = el => { S.bk.slots.splice(+el.dataset.i, 1); renderBook(); };
 A["bk-new"] = () => { S.bk = newBooking(); S.dirty = false; renderBook(); };
 A["bk-submit"] = async el => {
+  const tsTok = tsToken(); if (tsOn() && !tsTok) { toast(t("ts.need"), "err"); return; }
   const hv = ($("#hp-web") || {}).value, b = S.bk; for (const s of [0, 1, 2, 3]) { b.step = s; renderBook(); if (!validStep()) return; } b.step = 4;
   const id = newId("b"), ref = "EWE-" + id.slice(-6).toUpperCase(), c = item("courses", b.course);
   if (botLike(hv)) { b.done = { ref, saved: true }; S.dirty = false; }
@@ -2441,7 +2499,7 @@ A["bk-submit"] = async el => {
     el.disabled = true; el.textContent = t("book.saving");
     const rec = { ref, status: "new", createdAt: new Date().toISOString(), lang: S.lang, source: "website", who: b.who, learnerName: b.learnerName, learnerAge: b.learnerAge, guardian: isMinor(b) ? b.guardian : "", relation: isMinor(b) ? b.relation : "", name: isMinor(b) ? b.guardian : b.name, email: b.email.trim(), phone: b.phone.trim(), pref: b.pref, place: b.place, msg: b.msg, course: b.course, courseTitle: c ? (c.title.en || L(c.title)) : "", level: b.level, format: b.format, type: b.type, tz: b.tz, flex: b.flex,
       slots: slotsFilled(b).map(s => { const u = wallToUtc(s.d, s.t, b.tz), a = wallIn(u, "Africa/Algiers"); return { d: s.d, t: s.t, utc: new Date(u).toISOString(), dz: a.date + " " + a.time }; }), guardianConsent: isMinor(b) ? !!b.gconsent : null };
-    try { await Store.add("bookings", id, rec); b.done = { ref, saved: true }; S.dirty = false; if (S.ad) S.ad.loaded = false; }
+    try { await Store.add("bookings", id, rec, { token: tsTok }); b.done = { ref, saved: true }; S.dirty = false; if (S.ad) S.ad.loaded = false; }
     catch (e) { console.warn(e); toast(t("err.save"), "err"); b.done = { ref, saved: false }; }
   } else b.done = { ref, saved: false };
   renderBook(); window.scrollTo(0, 0);
@@ -2468,11 +2526,11 @@ function renderContactForm() {
   ${field("ct-subject", esc(t("form.subject")), `<select id="ct-subject" data-k="subject">${["general", "courses", "pricing", "kids", "other"].map(s => `<option value="${s}" ${c.subject === s ? "selected" : ""}>${esc(t("subj." + s))}</option>`).join("")}</select>`)}
   ${field("ct-message", esc(t("form.message")), `<textarea id="ct-message" data-k="message" required>${esc(c.message)}</textarea>`)}
   <label class="check"><input type="checkbox" id="ct-consent" data-k="consent" ${c.consent ? "checked" : ""}><span>${esc(t("form.consent"))} <a href="#privacy">${esc(t("form.privacy"))}</a></span></label><span class="err" id="ct-consent-e" role="alert"></span>
-  ${hpHTML()}<button class="btn btn-y" type="submit" id="ct-go">${ic("mail")}${esc(t("form.send"))}</button></form>`;
+  ${hpHTML()}${tsBox()}<button class="btn btn-y" type="submit" id="ct-go">${ic("mail")}${esc(t("form.send"))}</button></form>`;
   const f = $("#ct-form");
   f.addEventListener("input", e => { const k = e.target.dataset.k; if (k) { c[k] = e.target.type === "checkbox" ? e.target.checked : e.target.value; setErr(e.target.id, ""); S.dirty = true; } });
   f.addEventListener("change", e => { const k = e.target.dataset.k; if (k) c[k] = e.target.type === "checkbox" ? e.target.checked : e.target.value; });
-  f.addEventListener("submit", submitContact);
+  f.addEventListener("submit", submitContact); tsMount();
 }
 async function submitContact(e) {
   e.preventDefault(); const c = S.ct; let ok = true;
@@ -2484,6 +2542,7 @@ async function submitContact(e) {
   if (!c.message.trim()) bad("ct-message", t("err.required"));
   if (!c.consent) { $("#ct-consent-e").textContent = t("err.consent"); ok = false; }
   if (!ok) { $("#ct-err").innerHTML = `<div class="alert r">${ic("alert")}<span>${esc(t("err.form"))}</span></div>`; return; }
+  if (tsOn() && !tsToken()) { toast(t("ts.need"), "err"); return; }
   if (botLike()) { c.done = { saved: true }; S.dirty = false; renderContactForm(); return; }
   if (Store.canSubmit()) {
     const btn = $("#ct-go"); btn.disabled = true; btn.textContent = t("book.saving");
